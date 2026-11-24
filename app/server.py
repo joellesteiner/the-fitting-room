@@ -7,7 +7,7 @@ import re
 import sqlite3
 
 import storage
-from recommendation_engine import recommend, report, CATALOG, CHART, WAIST
+from recommendation_engine import recommend, report, rank, CATALOG, CHART, WAIST, RETRIEVAL_MIN
 
 ROOT = Path(__file__).parent
 # The web root. Only files in this folder can be fetched by a browser. The database in app/data,
@@ -101,12 +101,25 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         actions = {'/api/recommend': self.post_recommend, '/api/report': self.post_report,
-                   '/api/wardrobe': self.post_wardrobe}
+                   '/api/wardrobe': self.post_wardrobe, '/api/search': self.post_search}
         if self.path not in actions:
             return self.reply(404, {'error': 'Unknown endpoint'})
         return self.handle_api(actions[self.path])
 
     # ---- API actions ----
+
+    def post_search(self):
+        """Shop search: rank the catalogue against the shopper's own words with the TF IDF matcher."""
+        query = self.read_json().get('query')
+        if not isinstance(query, str) or len(query) > 200:
+            raise ValueError('Describe the style you want in under 200 characters')
+        ranked = rank(query)
+        return {
+            'query': query,
+            # False when even the best match is too weak to trust, so the page can say so instead of pretending.
+            'matched': ranked[0][1] >= RETRIEVAL_MIN,
+            'results': [{'id': p['id'], 'name': p['name'], 'score': round(score, 3)} for p, score in ranked],
+        }
 
     def post_recommend(self):
         data = self.read_json()

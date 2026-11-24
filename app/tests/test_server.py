@@ -170,6 +170,23 @@ class Api(unittest.TestCase):
                                                          'query': RIGID}, 'A' * 22)
         self.assertEqual(status, 404)
 
+    # Shop search (issue #19)
+    def test_search_ranks_the_matching_style_first(self):
+        status, body = self.call('POST', '/api/search', {'query': 'super high rise ankle jeans'})
+        self.assertEqual(status, 200)
+        self.assertTrue(body['matched'])
+        self.assertEqual(body['results'][0]['id'], 'ribcage')
+        self.assertEqual(len(body['results']), 5)
+
+    def test_search_says_when_nothing_matches_well(self):
+        status, body = self.call('POST', '/api/search', {'query': 'zzzz qqqq'})
+        self.assertEqual((status, body['matched']), (200, False))
+
+    def test_search_refuses_other_clothing_and_bad_input(self):
+        self.assertEqual(self.call('POST', '/api/search', {'query': 'summer dress'})[0], 400)
+        for bad in ({'query': ''}, {'query': 42}, {'query': 'x' * 201}, {}):
+            self.assertEqual(self.call('POST', '/api/search', bad)[0], 400, bad)
+
     # Bad and hostile input
     def test_injection_in_shopper_header_is_refused(self):
         self.save_pair()
