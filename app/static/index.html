@@ -3,170 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Indigo Yard demo shop: straight leg jeans</title>
+<title>Indigo Yard demo shop</title>
 <style>
+/* Fonts ship with the app (SIL Open Font License, see fonts/LICENSE-fonts.txt), so nothing loads from outside. */
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
 :root {
-  --ink: #1b2a4a;        /* indigo ink: text and headings */
-  --denim: #2e4a7a;      /* raw denim: buttons and links */
-  --denim-dark: #22385e;
-  --chambray: #e3e9f2;   /* light denim: quiet surfaces */
-  --mist: #f4f6f9;
-  --line: #d3dbe6;
-  --muted: #4f5d73;      /* secondary text, 7:1 on white */
-  --stitch: #c98a2b;     /* topstitch ochre: lines only, never text */
-  --stitch-text: #7a4f0e;/* ochre dark enough for text, 6.9:1 on white */
-  --unsure-bg: #fbf3e6;
+  --ink: #0e1a2f;          /* deep indigo, close to black: text and the main button */
+  --grey: #555d69;         /* secondary text, 6.6:1 on white */
+  --line: #e3e3e0;
+  --surface: #f3f3f1;
+  --stitch: #c98a2b;       /* topstitch thread: outlines and lines only */
+  --stitch-text: #7a4f0e;  /* the thread colour dark enough for text */
   --error: #9a2f22;
-  --serif: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --ui: "Archivo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.55 var(--sans); }
+body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-a { color: var(--denim); }
-:focus-visible { outline: 3px solid var(--denim); outline-offset: 2px; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 [hidden] { display: none !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Demo notice and shop header */
-.demo-bar { background: var(--ink); color: #fff; font-size: 14px; padding: 8px 16px; text-align: center; }
-.shop-header { border-bottom: 1px solid var(--line); }
-.shop-header .inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-.wordmark { font-family: var(--serif); font-size: 26px; letter-spacing: .5px; color: var(--ink); text-decoration: none; margin-right: auto; }
-.wordmark span { color: var(--muted); font-size: 15px; font-family: var(--sans); margin-left: 6px; }
-.search { position: relative; flex: 1 1 340px; max-width: 460px; }
-.search input { width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--mist); }
-.search-results { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; right: 0; background: #fff; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 12px 30px rgba(27, 42, 74, .12); padding: 8px; }
-.search-results p { margin: 6px 8px; font-size: 14px; color: var(--muted); }
-.search-results button { display: flex; width: 100%; justify-content: space-between; gap: 12px; padding: 10px 8px; border: 0; background: none; border-radius: 4px; text-align: left; }
-.search-results button:hover { background: var(--mist); }
-.search-results small { color: var(--muted); }
-.wardrobe-link { border: 0; background: none; color: var(--denim); text-decoration: underline; padding: 6px 0; }
+/* Header */
+.demo-bar { margin: 0; background: var(--ink); color: #fff; font-size: 13px; text-align: center; padding: 7px 16px; letter-spacing: .02em; }
+.masthead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 22px 40px; border-bottom: 1px solid var(--line); }
+.wordmark { grid-column: 2; font-family: var(--display); font-size: 30px; letter-spacing: .32em; text-decoration: none; padding-left: .32em; white-space: nowrap; }
+.masthead-tools { grid-column: 3; display: flex; justify-content: flex-end; align-items: center; gap: 22px; font-size: 14px; white-space: nowrap; }
+.search { grid-column: 1; grid-row: 1; position: relative; max-width: 340px; }
+.search input { width: 100%; border: 0; border-bottom: 1px solid var(--ink); padding: 6px 0; background: none; }
+.search input::placeholder { color: var(--grey); }
+.search-results { position: absolute; z-index: 5; top: calc(100% + 10px); left: 0; width: min(380px, 90vw); background: #fff; border: 1px solid var(--line); padding: 10px; box-shadow: 0 20px 40px rgba(14, 26, 47, .10); }
+.search-results p { margin: 4px 6px 8px; font-size: 13px; color: var(--grey); }
+.search-results button { display: flex; width: 100%; justify-content: space-between; gap: 12px; padding: 10px 6px; border: 0; background: none; text-align: left; }
+.search-results button:hover { background: var(--surface); }
+.search-results small { color: var(--grey); }
+.text-button { border: 0; background: none; padding: 4px 0; text-decoration: underline; text-underline-offset: 4px; }
 
-/* Product page */
-main { max-width: 1180px; margin: 0 auto; padding: 18px 20px 64px; }
-.crumbs { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
-.product { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; }
-.photo { margin: 0; background: var(--chambray); border-radius: 4px; aspect-ratio: 4 / 5; overflow: hidden; position: relative; }
-.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.photo .placeholder { position: absolute; inset: 0; display: grid; place-items: center; }
-.photo .placeholder svg { width: 46%; }
-.photo figcaption { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: var(--muted); background: rgba(255, 255, 255, .85); padding: 2px 8px; border-radius: 3px; }
+/* Product: images on the left, sticky details on the right */
+.product { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr); }
+/* Tall images stacked down the left while the details stay in view on the right, as on fashion sites. */
+.gallery { display: grid; grid-template-columns: 1fr; gap: 2px; background: #fff; }
+.gallery figure { margin: 0; aspect-ratio: 4 / 5; background: var(--surface); overflow: hidden; position: relative; }
+.gallery figure.wide { aspect-ratio: 16 / 10; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery figcaption { position: absolute; left: 14px; bottom: 12px; font-size: 12px; background: rgba(255, 255, 255, .9); padding: 2px 8px; }
 
-.buy { position: sticky; top: 16px; }
-.brand-line { color: var(--muted); margin: 0; }
-h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; margin: 4px 0 14px; }
-.facts { margin: 0 0 22px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.facts li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.facts li span:first-child { color: var(--muted); }
-.facts li span:last-child { text-align: right; }
+.details { padding: 56px 56px 40px; }
+.details-inner { position: sticky; top: 32px; max-width: 440px; }
+.maker { margin: 0; font-size: 13px; color: var(--grey); letter-spacing: .04em; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; letter-spacing: -.01em; margin: 10px 0 14px; }
+.blurb { margin: 0 0 30px; color: var(--grey); max-width: 38ch; }
 
-.size-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.size-head h2 { font-size: 16px; margin: 0; }
-.sizes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 10px 0 8px; }
-.size { position: relative; padding: 11px 0; border: 1px solid var(--line); background: #fff; border-radius: 4px; font-weight: 600; }
-.size:hover { border-color: var(--denim); }
-.size[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-/* The stitched outline: the recommended size, drawn like topstitching on denim. */
-.size.fits { outline: 2px dashed var(--stitch); outline-offset: 3px; }
-.size-note { font-size: 15px; margin: 6px 0 0; min-height: 24px; }
-.size-note.fits { color: var(--stitch-text); font-weight: 600; }
-.size-note.not-sure { color: var(--muted); }
+.size-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-size: 14px; }
+.size-head h2 { font: 500 14px var(--ui); margin: 0; }
+.sizes { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.size { position: relative; padding: 13px 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; font-size: 14px; }
+.size:hover { background: var(--surface); }
+.size[aria-pressed="true"] { background: var(--ink); color: #fff; }
+/* Our pick: a line of topstitching around the size, the one decorative flourish on the page. */
+.size.fits::after { content: ""; position: absolute; inset: 4px; border: 2px dashed var(--stitch); pointer-events: none; }
+.size-note { min-height: 26px; margin: 12px 0 0; font-size: 14px; }
+.size-note.fits { color: var(--stitch-text); }
+.size-note.not-sure { color: var(--grey); }
 
-.find { display: block; width: 100%; margin: 18px 0 10px; padding: 14px; background: #fff; color: var(--denim); border: 2px solid var(--denim); border-radius: 4px; font-weight: 700; }
-.find:hover { background: var(--chambray); }
-.add { display: block; width: 100%; padding: 15px; background: var(--denim); color: #fff; border: 0; border-radius: 4px; font-weight: 700; }
-.add:hover { background: var(--denim-dark); }
-.inline-msg { font-size: 15px; color: var(--muted); margin: 10px 0 0; }
-.privacy { font-size: 14px; color: var(--muted); margin-top: 18px; }
+.find { display: flex; width: 100%; justify-content: space-between; align-items: center; margin: 22px 0 10px; padding: 16px 18px; background: #fff; border: 1px solid var(--ink); font-weight: 500; }
+.find:hover { background: var(--surface); }
+.find small { color: var(--grey); font-weight: 400; }
+.add { display: block; width: 100%; padding: 17px; background: var(--ink); color: #fff; border: 0; font-weight: 500; letter-spacing: .02em; }
+.add:hover { background: #1d2c47; }
+.inline-msg { font-size: 14px; color: var(--grey); margin: 10px 0 0; min-height: 22px; }
 
-.report-card { margin-top: 22px; padding: 16px; background: var(--mist); border-radius: 4px; }
-.report-card p { margin: 0 0 10px; }
-.link-button { border: 0; background: none; padding: 0; color: var(--denim); text-decoration: underline; font-weight: 600; }
+.facts { margin: 26px 0 0; border-top: 1px solid var(--line); }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.facts dt { color: var(--grey); }
+.facts dd { margin: 0; text-align: right; }
+.report-card { margin-top: 22px; padding: 16px 18px; background: var(--surface); font-size: 14px; }
+.report-card p { margin: 0 0 8px; }
+.privacy { margin-top: 22px; font-size: 13px; color: var(--grey); }
+
+/* Editorial band */
+.story { position: relative; margin-top: 2px; min-height: 520px; display: grid; align-items: end; color: #fff; overflow: hidden; }
+.story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.story::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 26, 47, 0) 30%, rgba(14, 26, 47, .82) 100%); z-index: 1; }
+.story-text { position: relative; z-index: 2; padding: 56px; max-width: 760px; }
+.story h2 { font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(36px, 5vw, 68px); line-height: 1.02; margin: 0 0 16px; }
+.story p { margin: 0; max-width: 52ch; font-size: 16px; }
 
 /* Other styles */
-.others { margin-top: 64px; }
-.others h2, .workings h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 0 0 18px; }
-.style-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-.style-card { border: 0; background: none; padding: 0; text-align: left; }
-.style-card .thumb { aspect-ratio: 4 / 5; background: var(--chambray); border-radius: 4px; overflow: hidden; display: grid; place-items: center; }
-.style-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.style-card .thumb svg { width: 50%; }
-.style-card span { display: block; margin-top: 8px; font-weight: 600; }
-.style-card small { color: var(--muted); }
-.style-card[aria-current="true"] .thumb { outline: 2px solid var(--ink); outline-offset: 3px; }
+.others { padding: 72px 40px 24px; }
+.section-title { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 3vw, 38px); margin: 0 0 28px; }
+.style-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.style-card { display: flex; flex-direction: column; justify-content: flex-start; border: 0; background: none; padding: 0 0 12px; text-align: left; }
+.style-card .thumb { aspect-ratio: 4 / 5; background: var(--surface); overflow: hidden; }
+.style-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.style-card:hover img { transform: scale(1.03); }
+.style-card span { display: block; margin: 12px 12px 0; font-family: var(--display); font-size: 20px; }
+.style-card small { display: block; margin: 2px 12px 0; color: var(--grey); }
+.style-card[aria-current="true"] span { text-decoration: underline; text-decoration-color: var(--stitch); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* How we worked this out */
-.workings { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
-.workings-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
-.workings p, .workings li { max-width: 62ch; }
-.chart { padding: 8px 0 0; }
-.chart-caption { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
-.plot { position: relative; height: 220px; display: flex; align-items: flex-end; gap: 12px; padding-left: 44px; border-bottom: 2px solid var(--ink); }
+.workings { margin: 48px 40px 80px; padding-top: 48px; border-top: 1px solid var(--ink); }
+.workings-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+.workings ol { padding-left: 20px; margin: 0; }
+.workings li { margin-bottom: 10px; max-width: 60ch; }
+.chart-caption { color: var(--grey); margin: 0 0 18px; max-width: 52ch; }
+.plot { position: relative; height: 240px; display: flex; align-items: flex-end; gap: 14px; padding-left: 48px; border-bottom: 1px solid var(--ink); }
 .plot .bar { flex: 1; position: relative; height: 100%; }
-.plot .fill, .plot .ghost { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 3px 3px 0 0; }
-.plot .fill { background: var(--line); transition: height .5s ease; }
-.plot .bar.top .fill { background: var(--denim); }
-.plot .ghost { border: 2px dashed var(--muted); border-bottom: 0; background: none; }
-.plot .val { position: absolute; left: 0; right: 0; text-align: center; font-size: 14px; font-weight: 700; }
-.plot .lab { position: absolute; left: 0; right: 0; bottom: -28px; text-align: center; font-size: 14px; }
+.plot .fill, .plot .ghost { position: absolute; left: 0; right: 0; bottom: 0; }
+.plot .fill { background: #d9dbe0; transition: height .5s ease; }
+.plot .bar.top .fill { background: var(--ink); }
+.plot .ghost { border: 1.5px dashed var(--grey); border-bottom: 0; }
+.plot .val { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 600; }
+.plot .lab { position: absolute; left: 0; right: 0; bottom: -28px; text-align: center; font-size: 13px; }
 .plot .bar-line { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--stitch); }
-.plot .bar-line span { position: absolute; left: 0; top: -11px; font-size: 13px; color: var(--stitch-text); background: #fff; padding-right: 4px; }
-.chart-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 40px; font-size: 14px; color: var(--muted); }
-.chart-legend i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border-radius: 2px; }
-details { margin-top: 16px; }
-summary { cursor: pointer; font-weight: 600; color: var(--denim); }
-.maths { font-family: var(--serif); font-size: 17px; background: var(--mist); padding: 12px 14px; border-radius: 4px; overflow-x: auto; }
+.plot .bar-line span { position: absolute; left: 0; top: -11px; font-size: 12px; color: var(--stitch-text); background: #fff; padding-right: 6px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 42px; font-size: 13px; color: var(--grey); }
+.chart-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+details { margin-top: 18px; }
+summary { cursor: pointer; font-weight: 500; }
+.maths { font-family: var(--display); font-size: 17px; background: var(--surface); padding: 14px; overflow-x: auto; }
 
 /* Find my size panel */
-.backdrop { position: fixed; inset: 0; background: rgba(27, 42, 74, .45); z-index: 10; }
-.panel { position: fixed; z-index: 11; top: 0; right: 0; bottom: 0; width: min(460px, 100%); background: #fff; overflow-y: auto; padding: 28px 28px 40px; box-shadow: -20px 0 50px rgba(27, 42, 74, .18); }
-.panel h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.15; margin: 0 40px 6px 0; }
-.panel .lead { color: var(--muted); margin: 0 0 18px; }
-.close { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border: 0; background: var(--mist); border-radius: 50%; font-size: 22px; line-height: 1; }
-fieldset { border: 0; padding: 0; margin: 0 0 18px; }
-legend, .label { display: block; font-weight: 700; margin-bottom: 8px; }
-.field { margin-bottom: 18px; }
-.field select { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
-.choices { display: flex; flex-wrap: wrap; gap: 8px; }
-.choices label { position: relative; }
+.backdrop { position: fixed; inset: 0; background: rgba(14, 26, 47, .4); z-index: 10; }
+.panel { position: fixed; z-index: 11; top: 0; right: 0; bottom: 0; width: min(480px, 100%); background: #fff; overflow-y: auto; padding: 36px 36px 48px; }
+.panel h2 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1.08; margin: 0 48px 10px 0; }
+.panel .lead { color: var(--grey); margin: 0 0 26px; }
+.close { position: absolute; top: 22px; right: 22px; width: 40px; height: 40px; border: 1px solid var(--line); background: #fff; font-size: 20px; line-height: 1; }
+fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+legend, .label { display: block; font-weight: 500; margin-bottom: 10px; font-size: 14px; }
+.field { margin-bottom: 22px; }
+.field select { width: 100%; padding: 12px; border: 1px solid var(--line); background: #fff; }
+.owned { display: flex; gap: 14px; align-items: center; padding: 10px; background: var(--surface); margin-bottom: 22px; }
+.owned img { width: 56px; height: 70px; object-fit: cover; }
+.owned b { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; }
+.owned small { color: var(--grey); }
+.choices { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.choices label { position: relative; flex: 1 1 auto; }
 .choices input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.choices span { display: inline-block; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; }
-.choices input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
-.choices input:focus-visible + span { outline: 3px solid var(--denim); outline-offset: 2px; }
-.remember { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; margin-bottom: 18px; }
-.remember input { margin-top: 4px; width: 18px; height: 18px; }
-.saved-pair { background: var(--mist); padding: 12px 14px; border-radius: 4px; font-size: 15px; margin-bottom: 18px; }
-.primary { display: block; width: 100%; padding: 14px; background: var(--denim); color: #fff; border: 0; border-radius: 4px; font-weight: 700; }
-.primary:hover { background: var(--denim-dark); }
+.choices span { display: block; text-align: center; padding: 11px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14px; }
+.choices input:checked + span { background: var(--ink); color: #fff; }
+.choices input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.remember { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--grey); margin-bottom: 24px; }
+.remember input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--ink); }
+.saved-pair { background: var(--surface); padding: 14px; font-size: 14px; margin-bottom: 22px; }
+.primary { display: block; width: 100%; padding: 16px; background: var(--ink); color: #fff; border: 0; font-weight: 500; }
+.primary:hover { background: #1d2c47; }
 .primary:disabled { opacity: .6; cursor: wait; }
-.secondary { display: block; width: 100%; margin-top: 10px; padding: 12px; background: #fff; color: var(--denim); border: 1px solid var(--line); border-radius: 4px; font-weight: 600; }
-.error { color: var(--error); background: #fdf0ee; padding: 10px 12px; border-radius: 4px; font-size: 15px; }
+.secondary { display: block; width: 100%; margin-top: 10px; padding: 14px; background: #fff; border: 1px solid var(--line); }
+.secondary:hover { background: var(--surface); }
+.error { color: var(--error); background: #fbefed; padding: 10px 12px; font-size: 14px; }
+.answer { text-align: center; padding: 26px 0 10px; }
+.answer .size-big { display: inline-block; font-family: var(--display); font-size: 120px; line-height: 1; margin: 0 0 22px; padding: 8px 26px 16px; outline: 2px dashed var(--stitch); outline-offset: 8px; }
+.answer .chance { font-size: 17px; margin: 6px 0 4px; }
+.answer .chance strong { font-family: var(--display); font-weight: 400; font-size: 30px; margin-right: 4px; }
+.answer .basis { color: var(--grey); font-size: 14px; margin: 0 auto 28px; max-width: 34ch; }
+.unsure { border-left: 2px dashed var(--stitch); padding: 4px 0 4px 18px; margin: 10px 0 26px; }
+.unsure p { margin: 0 0 10px; }
+.unsure ul { margin: 0 0 10px; padding-left: 18px; color: var(--grey); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 18px 0; }
+.compare div { background: var(--surface); padding: 14px; }
+.compare small { display: block; color: var(--grey); }
+.compare b { font-family: var(--display); font-weight: 400; font-size: 26px; }
 
-.answer { text-align: center; padding: 18px 0 8px; }
-.answer .size-big { font-family: var(--serif); font-size: 88px; line-height: 1; margin: 0; }
-.answer .size-big.stitched { display: inline-block; padding: 6px 22px 10px; outline: 3px dashed var(--stitch); outline-offset: 6px; border-radius: 6px; margin: 10px 0 18px; }
-.answer .chance { font-size: 18px; margin: 8px 0 4px; }
-.answer .chance strong { font-size: 22px; }
-.answer .basis { color: var(--muted); font-size: 15px; margin: 0 auto 20px; max-width: 34ch; }
-.unsure { background: var(--unsure-bg); border-radius: 4px; padding: 16px; margin: 8px 0 18px; }
-.unsure p { margin: 0 0 8px; }
-.unsure ul { margin: 8px 0 0; padding-left: 20px; }
-.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
-.compare div { background: var(--mist); padding: 12px; border-radius: 4px; }
-.compare small { display: block; color: var(--muted); }
-.compare b { font-size: 20px; }
+.footer { padding: 28px 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--grey); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-@media (max-width: 860px) {
-  .product, .workings-grid { grid-template-columns: 1fr; gap: 28px; }
-  .buy { position: static; }
-  .style-row { grid-template-columns: repeat(5, 46%); overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+@media (max-width: 960px) {
+  .masthead { grid-template-columns: 1fr auto; padding: 16px 20px; }
+  .wordmark { grid-column: 1; font-size: 20px; letter-spacing: .2em; padding-left: 0; }
+  .masthead-tools { grid-column: 2; gap: 16px; }
+  .search { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+  .product, .workings-grid { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .gallery figure { scroll-snap-align: start; }
+  .gallery figure.wide { grid-column: auto; aspect-ratio: 4 / 5; }
+  .details { padding: 28px 20px 8px; }
+  .details-inner { position: static; max-width: none; }
+  .story { min-height: 420px; }
+  .story-text { padding: 28px 20px; }
+  .others { padding: 56px 20px 16px; }
+  .style-row { grid-template-columns: repeat(5, 62%); overflow-x: auto; scroll-snap-type: x mandatory; }
   .style-card { scroll-snap-align: start; }
-  .panel { width: 100%; top: auto; max-height: 92vh; border-radius: 14px 14px 0 0; padding: 24px 18px 32px; }
+  .workings { margin: 40px 20px 64px; }
+  .workings-grid { gap: 40px; }
+  .panel { width: 100%; top: auto; max-height: 94vh; padding: 28px 20px 36px; }
+  .footer { padding: 24px 20px; }
 }
-@media (max-width: 420px) { .sizes { grid-template-columns: repeat(4, 1fr); } .wordmark span { display: none; } }
+@media (max-width: 420px) { .sizes { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 360px) { .wordmark { font-size: 17px; letter-spacing: .12em; } .masthead-tools { gap: 12px; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -174,66 +206,72 @@ legend, .label { display: block; font-weight: 700; margin-bottom: 8px; }
 
 <p class="demo-bar">Demo shop for a university prototype. Nothing here is for sale, and no real retailer is involved.</p>
 
-<header class="shop-header">
-  <div class="inner">
-    <a class="wordmark" href="#" aria-label="Indigo Yard demo shop home">Indigo Yard<span>demo shop</span></a>
-    <form class="search" id="searchForm" role="search">
-      <label class="visually-hidden" for="searchInput">Search jeans in your own words</label>
-      <input id="searchInput" type="search" placeholder="Describe the jeans you want, for example high rise ankle" autocomplete="off" maxlength="200">
-      <div class="search-results" id="searchResults" hidden></div>
-    </form>
-    <button class="wardrobe-link" id="wardrobeLink" type="button">Your saved pair</button>
+<header class="masthead">
+  <form class="search" id="searchForm" role="search">
+    <label class="visually-hidden" for="searchInput">Search jeans in your own words</label>
+    <input id="searchInput" type="search" placeholder="Search, for example: high rise ankle" autocomplete="off" maxlength="200">
+    <div class="search-results" id="searchResults" hidden></div>
+  </form>
+  <a class="wordmark" href="#501" aria-label="Indigo Yard demo shop">INDIGO YARD</a>
+  <div class="masthead-tools">
+    <button class="text-button" id="wardrobeLink" type="button">Saved pair</button>
+    <span aria-label="Bag, empty">Bag (0)</span>
   </div>
 </header>
 
 <main>
-  <p class="crumbs">Women / Jeans / Straight leg</p>
-
   <section class="product" aria-labelledby="productName">
-    <figure class="photo" id="photo">
-      <img id="photoImg" alt="">
-      <div class="placeholder" id="photoPlaceholder" hidden></div>
-      <figcaption id="photoCredit" hidden></figcaption>
-    </figure>
+    <div class="gallery" id="gallery"></div>
 
-    <div class="buy">
-      <p class="brand-line">Levi's</p>
-      <h1 id="productName">501 Original</h1>
-      <ul class="facts">
-        <li><span>Fit</span><span id="factFit"></span></li>
-        <li><span>Stretch</span><span id="factStretch"></span></li>
-        <li><span>Compared with your 501s</span><span id="factCompare"></span></li>
-      </ul>
+    <div class="details">
+      <div class="details-inner">
+        <p class="maker">Levi's, straight leg jeans</p>
+        <h1 id="productName">501 Original</h1>
+        <p class="blurb" id="blurb"></p>
 
-      <div class="size-head">
-        <h2 id="sizeHeading">Waist size</h2>
-        <a id="chartLink" href="https://www.levi.com/GB/en_GB/info/sizechart" target="_blank" rel="noopener">Size chart</a>
+        <div class="size-head">
+          <h2 id="sizeHeading">Waist</h2>
+          <a id="chartLink" href="https://www.levi.com/GB/en_GB/info/sizechart" target="_blank" rel="noopener">Size chart</a>
+        </div>
+        <div class="sizes" id="sizes" role="group" aria-labelledby="sizeHeading"></div>
+        <p class="size-note" id="sizeNote" aria-live="polite"></p>
+
+        <button class="find" id="findButton" type="button"><span>Find my size</span><small>from jeans you own</small></button>
+        <button class="add" id="addButton" type="button">Add to bag</button>
+        <p class="inline-msg" id="addMsg" aria-live="polite"></p>
+
+        <div class="report-card" id="reportCard" hidden>
+          <p>Already bought these? Tell us how they fitted and the next suggestion starts closer.</p>
+          <button class="text-button" id="openReport" type="button">Report how they fitted</button>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Fit</dt><dd id="factFit"></dd></div>
+          <div><dt>Stretch</dt><dd id="factStretch"></dd></div>
+          <div><dt>Compared with your 501s</dt><dd id="factCompare"></dd></div>
+        </dl>
+        <p class="privacy">We never ask for height, weight or measurements. Only the jeans you already own.</p>
       </div>
-      <div class="sizes" id="sizes" role="group" aria-labelledby="sizeHeading"></div>
-      <p class="size-note" id="sizeNote" aria-live="polite"></p>
+    </div>
+  </section>
 
-      <button class="find" id="findButton" type="button">Find my size from jeans I own</button>
-      <button class="add" id="addButton" type="button">Add to bag</button>
-      <p class="inline-msg" id="addMsg" aria-live="polite"></p>
-
-      <div class="report-card" id="reportCard" hidden>
-        <p>Bought these before? Tell us how they fitted and we will learn from it.</p>
-        <button class="link-button" id="openReport" type="button">Report how they fitted</button>
-      </div>
-
-      <p class="privacy">We never ask for height, weight or body measurements. We only use the jeans you already own.</p>
+  <section class="story" aria-labelledby="storyHeading">
+    <img id="storyImg" alt="">
+    <div class="story-text">
+      <h2 id="storyHeading">Your wardrobe is the tape measure.</h2>
+      <p>Tell us about a pair that already fits and we suggest a size, with an honest chance that it is right. When we are not sure, we say so instead of guessing.</p>
     </div>
   </section>
 
   <section class="others" aria-labelledby="othersHeading">
-    <h2 id="othersHeading">More straight leg jeans</h2>
+    <h2 class="section-title" id="othersHeading">More straight leg jeans</h2>
     <div class="style-row" id="styleRow"></div>
   </section>
 
   <section class="workings" id="workings" aria-labelledby="workingsHeading" hidden>
-    <h2 id="workingsHeading">How we worked this out</h2>
+    <h2 class="section-title" id="workingsHeading">How we worked this out</h2>
     <div class="workings-grid">
-      <div class="chart">
+      <div>
         <p class="chart-caption" id="chartCaption"></p>
         <div class="plot" id="plot" role="img" aria-label=""></div>
         <div class="chart-legend" id="chartLegend"></div>
@@ -249,6 +287,11 @@ legend, .label { display: block; font-weight: 700; margin-bottom: 8px; }
   </section>
 </main>
 
+<footer class="footer">
+  <span>Indigo Yard is a demo shop built for a university project. Product images are illustrations drawn in code.</span>
+  <span>Size suggestions by The Fitting Room prototype</span>
+</footer>
+
 <!-- Find my size panel. It is a dialog: focus moves into it and Escape closes it. -->
 <div class="backdrop" id="backdrop" hidden></div>
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
@@ -260,12 +303,9 @@ legend, .label { display: block; font-weight: 700; margin-bottom: 8px; }
     <p class="lead">Tell us about a pair you already wear. Nothing about your body.</p>
     <div class="saved-pair" id="savedPair" hidden></div>
     <div id="pairFields">
+      <div class="owned"><img src="img/501-flat.jpg" alt=""><div><b>501 Original</b><small>The jeans you own</small></div></div>
       <div class="field">
-        <span class="label">Jeans you own</span>
-        <span>Levi's 501 Original</span>
-      </div>
-      <div class="field">
-        <label class="label" for="ownedSize">Waist size of those jeans</label>
+        <label class="label" for="ownedSize">Their waist size</label>
         <select id="ownedSize"></select>
       </div>
       <fieldset>
@@ -278,7 +318,7 @@ legend, .label { display: block; font-weight: 700; margin-bottom: 8px; }
       </fieldset>
     </div>
     <fieldset>
-      <legend id="intentLegend">How do you want these to feel?</legend>
+      <legend>How do you want these to feel?</legend>
       <div class="choices">
         <label><input type="radio" name="intent" value="fitted"><span>Fitted</span></label>
         <label><input type="radio" name="intent" value="regular" checked><span>Regular</span></label>
@@ -286,7 +326,7 @@ legend, .label { display: block; font-weight: 700; margin-bottom: 8px; }
         <label><input type="radio" name="intent" value="oversized"><span>Oversized</span></label>
       </div>
     </fieldset>
-    <label class="remember" id="rememberRow"><input type="checkbox" id="remember"><span>Remember this pair on this device, so I do not have to enter it again. Stored under a random ID, with no name or email.</span></label>
+    <label class="remember" id="rememberRow"><input type="checkbox" id="remember"><span>Remember this pair on this device. Stored under a random ID, with no name or email.</span></label>
     <button class="primary" id="askSubmit" type="submit">Find my size</button>
     <p class="error" id="askError" role="alert" hidden></p>
   </form>
@@ -333,7 +373,15 @@ const FEEL_WORDS = { '-2': 'a little tight', '0': 'just right', '2': 'a little l
 const FIT_WORDS = { tight: 'too tight', right: 'just right', loose: 'too loose' };
 const COMPARE_WORDS = { same: 'Same cut', family: 'Close relative', different: 'Different cut, weaker guide' };
 
-// Photos live in /img, named by product ID. Credits are filled in when the photos are added.
+// Short descriptions, written only from the facts in the catalogue's evidence column.
+const BLURBS = {
+  '501': 'The classic straight leg. Rigid, non stretch cotton denim with a button fly.',
+  '90s': 'A looser, slouchier straight leg with a mid rise.',
+  'curve': 'The 501 cut with more room through the seat and thigh, and a touch of stretch.',
+  'ribcage': 'A super high rise, cut straight and finished at the ankle.',
+  '724': 'A high rise with a slim, straight leg.',
+};
+// Real product photos can be added as img/<id>.jpg with a credit here; they then lead the gallery.
 const PHOTO_CREDITS = {};
 
 // ---------- What the page remembers while it is open ----------
@@ -371,34 +419,55 @@ async function api(path, body) {
 }
 
 // ---------- Drawing the product page ----------
-const JEANS_SVG = '<svg viewBox="0 0 330 430" aria-hidden="true"><path d="M62 33 L269 33 258 181 293 391 206 404 165 217 123 404 37 391 72 181Z" fill="#9fb0c8" stroke="#2e4a7a" stroke-width="4"/><path d="M63 62 L267 62 M165 62 L165 217" stroke="#2e4a7a" stroke-width="3" fill="none" stroke-dasharray="7 6"/></svg>';
+const cleanName = item => item.name.replace(/[®™]/g, '');
 
-function photoFor(item, img, fallback) {
-  img.hidden = false;
-  fallback.hidden = true;
-  img.onerror = () => { img.hidden = true; fallback.hidden = false; fallback.innerHTML = JEANS_SVG; };
-  img.src = 'img/' + item.id + '.jpg';
-  img.alt = item.name + ' jeans';
+function figure(src, alt, wide) {
+  const f = document.createElement('figure');
+  if (wide) f.className = 'wide';
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = alt;
+  f.append(img);
+  return f;
+}
+
+function drawGallery() {
+  const g = $('gallery');
+  g.innerHTML = '';
+  const name = cleanName(product);
+  g.append(figure('img/' + product.id + '-flat.jpg', 'Illustration of ' + name + ' jeans laid flat'),
+           figure('img/' + product.id + '-fabric.jpg', 'Close up illustration of the back pocket and denim of ' + name));
+  // If a real photo exists, it goes first and the close up spreads across the row below.
+  const probe = new Image();
+  const forId = product.id;
+  probe.onload = () => {
+    if (product.id !== forId) return;
+    const photo = figure(probe.src, name + ' jeans');
+    const credit = PHOTO_CREDITS[forId];
+    if (credit) { const c = document.createElement('figcaption'); c.textContent = 'Photo: ' + credit; photo.append(c); }
+    g.prepend(photo);
+    g.lastChild.classList.add('wide');
+  };
+  probe.src = 'img/' + product.id + '.jpg';
 }
 
 function showProduct(id) {
   product = catalogue.find(p => p.id === id) || catalogue[0];
   selectedSize = null;
   last = null;
-  $('productName').textContent = product.name.replace(/[®™]/g, '');
+  $('productName').textContent = cleanName(product);
+  $('blurb').textContent = BLURBS[product.id] || product.fit;
   $('factFit').textContent = product.fit;
   $('factStretch').textContent = product.stretch;
   $('factCompare').textContent = COMPARE_WORDS[product.similarity];
-  photoFor(product, $('photoImg'), $('photoPlaceholder'));
-  const credit = PHOTO_CREDITS[product.id];
-  $('photoCredit').hidden = !credit;
-  $('photoCredit').textContent = credit ? 'Photo: ' + credit : '';
+  $('storyImg').src = 'img/' + product.id + '-fabric.jpg';
+  drawGallery();
   drawSizes();
   drawStyleRow();
   $('workings').hidden = true;
   $('reportCard').hidden = true;
   $('addMsg').textContent = '';
-  document.title = 'Indigo Yard demo shop: ' + $('productName').textContent;
+  document.title = 'Indigo Yard demo shop: ' + cleanName(product);
   history.replaceState(null, '', '#' + product.id);
 }
 
@@ -445,11 +514,10 @@ function drawStyleRow() {
     thumb.className = 'thumb';
     const img = document.createElement('img');
     img.alt = '';
-    img.src = 'img/' + item.id + '.jpg';
-    img.onerror = () => { thumb.innerHTML = JEANS_SVG; };
+    img.src = 'img/' + item.id + '-flat.jpg';
     thumb.append(img);
     const name = document.createElement('span');
-    name.textContent = item.name.replace(/[®™]/g, '');
+    name.textContent = cleanName(item);
     const fit = document.createElement('small');
     fit.textContent = item.fit;
     card.append(thumb, name, fit);
@@ -773,6 +841,11 @@ $('wardrobeLink').onclick = e => {
 };
 
 // ---------- Start ----------
+// The address ends in the product ID (#501, #90s ...), so links and the back button can change product.
+window.addEventListener('hashchange', () => {
+  const id = location.hash.slice(1);
+  if (product && id !== product.id && catalogue.some(p => p.id === id)) { lastSearch = null; showProduct(id); }
+});
 (async () => {
   try {
     const data = await api('/api/catalogue');
