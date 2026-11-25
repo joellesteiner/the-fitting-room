@@ -266,6 +266,16 @@ class PublicFilesOnly(unittest.TestCase):
                      '/..%2fserver.py'):
             self.assertEqual(self.status(path), 404, path)
 
+    def test_every_style_has_its_images_and_the_fonts_are_served(self):
+        # The page builds image paths from product IDs, so a missing file would only show as a broken picture.
+        from recommendation_engine import CATALOG
+        for item in CATALOG:
+            for kind in ('flat', 'fabric'):
+                self.assertEqual(self.status(f"/img/{item['id']}-{kind}.jpg"), 200, item['id'] + kind)
+        for font in ('bodoni-moda-latin-400-normal', 'bodoni-moda-latin-400-italic', 'archivo-latin-400-normal',
+                     'archivo-latin-500-normal'):
+            self.assertEqual(self.status(f'/fonts/{font}.woff2'), 200, font)
+
     def test_no_folder_listings(self):
         self.assertEqual(self.status('/data/'), 404)
         self.assertEqual(self.status('/tests/'), 404)
