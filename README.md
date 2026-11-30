@@ -30,6 +30,18 @@ Backtested on 2,213 ModCloth shoppers the model never saw (five fold cross valid
 
 Full analysis: [research/backtest/backtest.ipynb](research/backtest/backtest.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/joellesteiner/the-fitting-room/blob/main/research/backtest/backtest.ipynb)
 
+## Logs and metrics
+
+The server writes one JSON line per request to standard output, for example:
+
+```
+{"time": "2026-11-30T21:05:35Z", "method": "POST", "route": "/api/recommend", "status": 200, "duration_ms": 3.3, "outcome": "abstain"}
+```
+
+Those six fields are the only ones written. There is no IP address, shopper or recommendation ID, query string, search text, request body or browser name, front end files such as fonts and images are logged as `static`, and any path the app does not serve is logged as `other`. To keep the logs, redirect them: `python server.py > requests.log`.
+
+`GET /api/metrics` returns counts since the server started: requests per route, responses by status class, recommendations, abstentions, fit reports by kind, the abstention rate and the slowest response per route. See [ADR 0005](docs/adr/0005-logs-and-metrics-without-personal-data.md).
+
 ## Repository layout
 
 | Path | Contents |
