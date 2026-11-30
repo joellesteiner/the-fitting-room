@@ -160,6 +160,10 @@ legend, .label { display: block; font-weight: 500; margin-bottom: 10px; font-siz
 .primary:disabled { opacity: .6; cursor: wait; }
 .secondary { display: block; width: 100%; margin-top: 10px; padding: 14px; background: #fff; border: 1px solid var(--line); }
 .secondary:hover { background: var(--surface); }
+.your-data { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--grey); }
+.your-data p { margin: 0 0 6px; }
+.data-note { font-size: 14px; margin: 14px 0 0; }
+.data-note:empty { display: none; }
 .error { color: var(--error); background: #fbefed; padding: 10px 12px; font-size: 14px; }
 .answer { text-align: center; padding: 26px 0 10px; }
 .answer .size-big { display: inline-block; font-family: var(--display); font-size: 120px; line-height: 1; margin: 0 0 22px; padding: 8px 26px 16px; outline: 2px dashed var(--stitch); outline-offset: 8px; }
@@ -329,6 +333,11 @@ legend, .label { display: block; font-weight: 500; margin-bottom: 10px; font-siz
     <label class="remember" id="rememberRow"><input type="checkbox" id="remember"><span>Remember this pair on this device. Stored under a random ID, with no name or email.</span></label>
     <button class="primary" id="askSubmit" type="submit">Find my size</button>
     <p class="error" id="askError" role="alert" hidden></p>
+    <div class="your-data" id="yourData" hidden>
+      <p>This device has data saved with us under a random ID.</p>
+      <button class="text-button" id="forget" type="button">Delete my data</button>
+    </div>
+    <p class="data-note" id="dataNote" aria-live="polite"></p>
   </form>
 
   <!-- Screen 2: the answer -->
@@ -635,6 +644,10 @@ function showAskScreen(trigger) {
   }
   fillSizeSelect($('ownedSize'), pair ? pair.size : 28);
   $('askError').hidden = true;
+  // Remembering is opt in, so the box starts unticked whenever there is no saved pair.
+  if (!pair) $('remember').checked = false;
+  $('yourData').hidden = !getStored(ID_KEY);
+  $('dataNote').textContent = '';
   openPanel('askScreen', trigger);
 }
 $('findButton').onclick = e => showAskScreen(e.currentTarget);
@@ -833,6 +846,33 @@ $('reportScreen').addEventListener('submit', async event => {
     $('reportError').hidden = false;
   }
 });
+
+// ---------- Delete my data (right to erasure) ----------
+const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+$('forget').onclick = async () => {
+  if (!confirm('Delete your saved pairs, fit reports and recommendations from our server? This cannot be undone.')) return;
+  try {
+    const response = await fetch('/api/shopper', { method: 'DELETE', headers: headers() });
+    const d = await response.json().catch(() => ({}));
+    if (!response.ok && response.status !== 404) throw new Error(d.error || 'Could not delete your data.');
+    setStored(ID_KEY, null);
+    saved = null;
+    // The current recommendation was deleted too, so the page must stop offering to report on it.
+    last = null;
+    drawSizes();
+    $('reportCard').hidden = true;
+    $('workings').hidden = true;
+    showAskScreen(openedFrom);
+    const k = d.deleted;
+    $('dataNote').textContent = k
+      ? 'Deleted ' + plural(k.owned_pairs, 'saved pair') + ', ' + plural(k.fit_reports, 'fit report') + ' and '
+        + plural(k.recommendations, 'recommendation') + '. Nothing linked to you is left on our server.'
+      : 'There was nothing stored for this device. Nothing linked to you is on our server.';
+  } catch (e) {
+    $('askError').textContent = e.message;
+    $('askError').hidden = false;
+  }
+};
 
 // ---------- Your saved pair ----------
 $('wardrobeLink').onclick = e => {
