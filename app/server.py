@@ -156,21 +156,15 @@ class Handler(SimpleHTTPRequestHandler):
         return self.handle_api(self.delete_shopper)
 
     def do_POST(self):
+        if self.path == '/api/translate':
+            return self.handle_api(self.post_translate)
         actions = {'/api/recommend': self.post_recommend, '/api/report': self.post_report,
-                   '/api/wardrobe': self.post_wardrobe, '/api/translate': self.post_translate}
+                   '/api/wardrobe': self.post_wardrobe}
         if self.path not in actions:
             return self.reply(404, {'error': 'Unknown endpoint'})
         return self.handle_api(actions[self.path])
 
     # ---- API actions ----
-
-    def post_translate(self):
-        """Cross brand size: nothing is stored, the answer is worked out from the published charts."""
-        data = self.read_json(TRANSLATE_FIELDS)
-        result = brand_sizing.translate(data.get('from_brand'), data.get('from_size'), data.get('feel'),
-                                        data.get('to_brand'))
-        self.outcome = 'brand_' + result['decision']    # brand_recommend or brand_abstain
-        return result
 
     def post_recommend(self):
         data = self.read_json(RECOMMEND_FIELDS)
@@ -251,6 +245,14 @@ class Handler(SimpleHTTPRequestHandler):
             raise UnknownShopper()
         self.outcome = 'shopper_deleted'           # counted, so erasure requests show in the metrics
         return {'deleted': removed}
+
+    def post_translate(self):
+        """Cross brand size: nothing is stored, the answer is worked out from the published charts."""
+        data = self.read_json(TRANSLATE_FIELDS)
+        result = brand_sizing.translate(data.get('from_brand'), data.get('from_size'), data.get('feel'),
+                                        data.get('to_brand'))
+        self.outcome = 'brand_' + result['decision']    # brand_recommend or brand_abstain
+        return result
 
 
 if __name__ == '__main__':
