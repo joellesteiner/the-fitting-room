@@ -9,6 +9,7 @@ import sqlite3
 import sys
 import time
 
+import brand_sizing
 import observability
 import storage
 from recommendation_engine import recommend, report, CATALOG, CHART, WAIST
@@ -31,6 +32,8 @@ WARDROBE_FIELDS = {'product_id', 'size', 'feel'}
 # The belief is deliberately not a report field: the server applies the report to its own stored copy,
 # so the browser cannot choose the probabilities.
 REPORT_FIELDS = {'recommendation_id', 'worn', 'report'}
+# A cross brand question carries only two brand names, a size label and how that size fits.
+TRANSLATE_FIELDS = {'from_brand', 'from_size', 'feel', 'to_brand'}
 
 
 class UnknownShopper(Exception):
@@ -143,6 +146,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.handle_api(self.get_wardrobe)
         if self.path == '/api/metrics':
             return self.reply(200, self.metrics.snapshot())
+        if self.path == '/api/brands':
+            return self.reply(200, {'brands': brand_sizing.brand_list()})
         return super().do_GET()
 
     def do_DELETE(self):
@@ -151,6 +156,8 @@ class Handler(SimpleHTTPRequestHandler):
         return self.handle_api(self.delete_shopper)
 
     def do_POST(self):
+        if self.path == '/api/translate':
+            return self.handle_api(self.post_translate)
         actions = {'/api/recommend': self.post_recommend, '/api/report': self.post_report,
                    '/api/wardrobe': self.post_wardrobe}
         if self.path not in actions:
@@ -238,6 +245,14 @@ class Handler(SimpleHTTPRequestHandler):
             raise UnknownShopper()
         self.outcome = 'shopper_deleted'           # counted, so erasure requests show in the metrics
         return {'deleted': removed}
+
+    def post_translate(self):
+        """Cross brand size: nothing is stored, the answer is worked out from the published charts."""
+        data = self.read_json(TRANSLATE_FIELDS)
+        result = brand_sizing.translate(data.get('from_brand'), data.get('from_size'), data.get('feel'),
+                                        data.get('to_brand'))
+        self.outcome = 'brand_' + result['decision']    # brand_recommend or brand_abstain
+        return result
 
 
 if __name__ == '__main__':

@@ -30,6 +30,12 @@ Backtested on 2,213 ModCloth shoppers the model never saw (five fold cross valid
 
 Full analysis: [research/backtest/backtest.ipynb](research/backtest/backtest.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/joellesteiner/the-fitting-room/blob/main/research/backtest/backtest.ipynb)
 
+## Sizes across brands
+
+Tell the app a size you own in one brand and how it fits, and it suggests a size in another brand: `POST /api/translate` with `from_brand`, `from_size`, `feel` and `to_brand`; `GET /api/brands` lists what is available. It uses each brand's published waist and hip per size, so nobody is asked for measurements, and it says "not sure" when a size falls between two of the other brand's sizes or outside its range.
+
+Charts are stored in `app/model/brand_size_charts.csv` with the source page and date for every row: Levi's, ASOS Design (Petite, Tall, Curve), Next and Mango. Zara, H&M and Primark are not included yet because their charts could not be read from their own websites. Examples: [evidence/poc/20261130_cross_brand_examples.md](evidence/poc/20261130_cross_brand_examples.md). Decision: [ADR 0006](docs/adr/0006-translate-sizes-across-brands-with-size-charts.md).
+
 ## Logs and metrics
 
 The server writes one JSON line per request to standard output, for example:
