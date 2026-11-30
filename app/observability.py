@@ -25,12 +25,18 @@ KNOWN_METHODS = {'GET', 'HEAD', 'POST', 'DELETE'}
 logger = logging.getLogger('fitting_room.requests')
 
 
-def route_name(path):
-    """Turn a raw request path into one of a fixed set of names."""
+def route_name(path, status=None):
+    """Turn a raw request path into one of a fixed set of names.
+
+    Front end files that were found (fonts, images) are grouped as 'static'. Everything else unknown
+    becomes 'other' or '/api/other', so a rise in 'other' means someone is probing for files.
+    """
     path = path.split('?', 1)[0].split('#', 1)[0]   # drop the query string and fragment
     if path in KNOWN_ROUTES:
         return path
-    return '/api/other' if path.startswith('/api/') else 'other'
+    if path.startswith('/api/'):
+        return '/api/other'
+    return 'static' if status is not None and status < 400 else 'other'
 
 
 def log_line(method, path, status, duration_ms, outcome=None):
@@ -39,7 +45,7 @@ def log_line(method, path, status, duration_ms, outcome=None):
         # Whole seconds in UTC: enough to line requests up with an incident, no finer.
         'time': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'method': method if method in KNOWN_METHODS else 'other',
-        'route': route_name(path),
+        'route': route_name(path, status),
         'status': status,
         'duration_ms': round(duration_ms, 1),
         'outcome': outcome,
@@ -59,7 +65,7 @@ class Metrics:
         self.slowest_ms = {}         # route name to the slowest response seen
 
     def record(self, path, status, duration_ms, outcome=None):
-        route = route_name(path)
+        route = route_name(path, status)
         status_class = f'{status // 100}xx'
         with self.lock:
             self.requests[route] = self.requests.get(route, 0) + 1

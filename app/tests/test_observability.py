@@ -40,6 +40,11 @@ class RouteNames(unittest.TestCase):
         # An encoded newline cannot write a fake second line into the log.
         self.assertEqual(route_name('/admin%0A127.0.0.1 - - FAKE'), 'other')
 
+    def test_found_front_end_files_are_grouped_as_static(self):
+        self.assertEqual(route_name('/fonts/body.woff2', 200), 'static')
+        self.assertEqual(route_name('/fonts/missing.woff2', 404), 'other')
+        self.assertEqual(route_name('/api/users/jane', 200), '/api/other')
+
 
 class LogLines(unittest.TestCase):
     def test_line_has_exactly_the_allowed_fields(self):
