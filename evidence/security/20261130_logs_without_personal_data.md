@@ -72,7 +72,7 @@ Searching both output files for the shopper ID, `wedding`, `jane` and `127.0.0.1
 
 ## Tests
 
-`app/tests/test_observability.py`, 15 tests. The end to end tests send a full shopper journey containing a shopper ID, a recommendation ID, search text, an email in a query string and a named user agent, then check that none of them appears in any log line or in the metrics, that each line has exactly the six allowed fields, that nothing is written to stderr, and that a failed request is counted as an error rather than a success.
+`app/tests/test_observability.py`, 16 tests. The end to end tests send a full shopper journey containing a shopper ID, a recommendation ID, search text, an email in a query string and a named user agent, then check that none of them appears in any log line or in the metrics, that each line has exactly the six allowed fields, that nothing is written to stderr, and that a failed request is counted as an error rather than a success.
 
 Each protection was removed in turn to check that a test fails:
 
