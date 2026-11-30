@@ -200,6 +200,19 @@ class ServerLogs(unittest.TestCase):
         self.assertEqual(snap['statuses'].get('5xx'), 1)
         self.assertEqual(snap['outcomes'], {})
 
+    def test_delete_my_data_is_counted_without_the_id(self):
+        shopper = self.call('POST', '/api/wardrobe', {'product_id': '501', 'size': 28, 'feel': -2})[1]['shopper_id']
+        with self.assertLogs(LOGGER, level='INFO') as captured:
+            self.assertEqual(self.call('DELETE', '/api/shopper', shopper=shopper)[0], 200)
+            self.assertEqual(self.call('DELETE', '/api/shopper', shopper=shopper)[0], 404)
+        records = [json.loads(r.getMessage()) for r in captured.records]
+        self.assertEqual([(r['method'], r['route'], r['status'], r['outcome']) for r in records], [
+            ('DELETE', '/api/shopper', 200, 'shopper_deleted'),
+            ('DELETE', '/api/shopper', 404, None),          # a second delete finds nothing to remove
+        ])
+        self.assertNotIn(shopper, '\n'.join(r.getMessage() for r in captured.records))
+        self.assertEqual(self.call('GET', '/api/metrics')[1]['outcomes'].get('shopper_deleted'), 1)
+
     def test_metrics_hold_no_identifiers(self):
         secrets = self.journey()
         snap = json.dumps(self.call('GET', '/api/metrics')[1])

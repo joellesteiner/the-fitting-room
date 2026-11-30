@@ -236,6 +236,7 @@ class Handler(SimpleHTTPRequestHandler):
             removed = storage.delete_shopper(conn, shopper)
         if removed['shoppers'] == 0:
             raise UnknownShopper()
+        self.outcome = 'shopper_deleted'           # counted, so erasure requests show in the metrics
         return {'deleted': removed}
 
 
