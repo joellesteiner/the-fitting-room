@@ -1,0 +1,44 @@
+# Dependabot proposes upgrades as pull requests. They are reviewed and merged like any
+# other change, after the tests and the security scans pass on them.
+# Monthly, with every update for one folder grouped into one pull request, so the review
+# queue stays small. Security fixes are not held back by this schedule: once Dependabot
+# security updates are switched on in the repository settings, they open straight away.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /app
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      app:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: /research/backtest
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      research:
+        patterns: ["*"]
+
+  # The pinned bandit and pip-audit versions in requirements-security.txt.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      security-tools:
+        patterns: ["*"]
+
+  # The actions the workflows use, such as actions/checkout.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ["*"]
