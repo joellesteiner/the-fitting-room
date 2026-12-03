@@ -42,6 +42,25 @@ Those six fields are the only ones written. There is no IP address, shopper or r
 
 `GET /api/metrics` returns counts since the server started: requests per route, responses by status class, recommendations, abstentions, fit reports by kind, the abstention rate and the slowest response per route. See [ADR 0005](docs/adr/0005-logs-and-metrics-without-personal-data.md).
 
+## Security checks
+
+Every push and pull request, and every Monday, the `security` workflow runs:
+
+* **bandit** over the app, research and tools code. Any finding fails the build.
+* **pip-audit** on every requirements file, at the newest versions pip would install and at the oldest versions the ranges allow.
+* Tests that fail if a requirements file is added without being scanned.
+
+Dependabot proposes monthly upgrades for the Python packages and the GitHub Actions. To run the same scans locally from the repository root:
+
+```
+pip install -r requirements-security.txt
+bandit -r app research tools -x app/tests,research/backtest/tests,tools/tests
+pip-audit -r app/requirements.txt
+python -m unittest discover -s tools/tests
+```
+
+See [ADR 0007](docs/adr/0007-security-scanning-in-ci.md).
+
 ## Repository layout
 
 | Path | Contents |
@@ -51,6 +70,7 @@ Those six fields are the only ones written. There is no IP address, shopper or r
 | `research/backtest/` | Learned model and backtest: code, tests, notebook, results and charts |
 | `research/modcloth/` | 001 fit classifier experiment on the ModCloth dataset |
 | `docs/adr/` | Architecture decision records |
+| `tools/` | Helper for the dependency audit, with tests for the security scanning setup |
 | `evidence/` | Screenshots and records supporting the report |
 
 ## Running the prototype
