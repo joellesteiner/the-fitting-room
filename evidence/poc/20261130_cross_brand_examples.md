@@ -17,16 +17,16 @@ Every Levi's waist size translated into each other brand range, using the charts
 
 | Levi's | ASOS Design Petite | ASOS Design Tall | ASOS Design Curve | Next | Mango |
 | --- | --- | --- | --- | --- | --- |
-| W24 | not sure (UK 8?, 43%) | not sure (UK 6?, 39%) | outside chart | not sure (UK 6?, 43%) | not sure (UK 6 (XS)?, 43%) |
-| W25 | not sure (UK 8?, 41%) | not sure (UK 8?, 47%) | outside chart | not sure (UK 6?, 41%) | not sure (UK 6 (XS)?, 43%) |
+| W24 | not sure (UK 8?, 43%) | not sure (UK 6?, 38%) | outside chart | not sure (UK 6?, 43%) | not sure (UK 6 (XS)?, 42%) |
+| W25 | not sure (UK 8?, 40%) | not sure (UK 8?, 46%) | outside chart | not sure (UK 6?, 40%) | not sure (UK 6 (XS)?, 43%) |
 | W26 | UK 10 (63%) | UK 10 (52%) | outside chart | not sure (UK 8?, 43%) | UK 8 (S) (59%) |
-| W27 | not sure (UK 12?, 47%) | UK 10 (58%) | outside chart | not sure (UK 10?, 47%) | not sure (UK 8 (S)?, 40%) |
+| W27 | not sure (UK 12?, 46%) | UK 10 (58%) | outside chart | not sure (UK 10?, 47%) | not sure (UK 8 (S)?, 39%) |
 | W28 | UK 12 (64%) | UK 12 (56%) | outside chart | not sure (UK 12?, 45%) | UK 10 (M) (68%) |
-| W29 | not sure (UK 14?, 47%) | UK 12 (58%) | outside chart | UK 12 (56%) | UK 10 (M) (55%) |
+| W29 | not sure (UK 14?, 46%) | UK 12 (58%) | outside chart | UK 12 (56%) | UK 10 (M) (55%) |
 | W30 | UK 14 (63%) | UK 14 (53%) | outside chart | not sure (UK 14?, 46%) | UK 12 (L) (56%) |
-| W31 | UK 16 (61%) | not sure (UK 14?, 48%) | outside chart | UK 14 (53%) | UK 12 (L) (57%) |
+| W31 | UK 16 (61%) | not sure (UK 14?, 47%) | outside chart | UK 14 (53%) | UK 12 (L) (57%) |
 | W32 | UK 16 (78%) | UK 16 (74%) | outside chart | UK 16 (70%) | UK 14 (XL) (74%) |
-| W33 | outside chart | UK 18 (62%) | UK 18 (83%) | UK 18 (58%) | not sure (UK 14 (XL)?, 45%) |
+| W33 | outside chart | UK 18 (62%) | UK 18 (83%) | UK 18 (58%) | not sure (UK 14 (XL)?, 44%) |
 | W34 | outside chart | UK 18 (81%) | not sure (UK 18?, 47%) | UK 18 (51%) | UK 16 (XXL) (61%) |
 
 Of 55 cells, 18 are "not sure" and 11 are "outside chart".
@@ -35,11 +35,11 @@ Of 55 cells, 18 are "not sure" and 11 are "outside chart".
 
 | Levi's | ASOS Design Petite | ASOS Design Tall | ASOS Design Curve | Next | Mango |
 | --- | --- | --- | --- | --- | --- |
-| W24 | not sure (UK 8?, 44%) | not sure (UK 8?, 46%) | outside chart | not sure (UK 6?, 44%) | not sure (UK 6 (XS)?, 45%) |
-| W25 | UK 10 (60%) | not sure (UK 10?, 42%) | outside chart | not sure (UK 8?, 45%) | UK 8 (S) (55%) |
-| W26 | not sure (UK 10?, 50%) | UK 10 (62%) | outside chart | not sure (UK 10?, 45%) | UK 8 (S) (50%) |
-| W27 | UK 12 (63%) | UK 12 (53%) | outside chart | not sure (UK 12?, 42%) | UK 10 (M) (65%) |
-| W28 | not sure (UK 12?, 50%) | UK 12 (63%) | outside chart | UK 12 (58%) | UK 10 (M) (64%) |
+| W24 | not sure (UK 8?, 43%) | not sure (UK 8?, 45%) | outside chart | not sure (UK 6?, 43%) | not sure (UK 6 (XS)?, 44%) |
+| W25 | UK 10 (60%) | not sure (UK 10?, 42%) | outside chart | not sure (UK 8?, 44%) | UK 8 (S) (55%) |
+| W26 | not sure (UK 10?, 49%) | UK 10 (62%) | outside chart | not sure (UK 10?, 44%) | UK 8 (S) (50%) |
+| W27 | UK 12 (63%) | UK 12 (53%) | outside chart | not sure (UK 12?, 41%) | UK 10 (M) (65%) |
+| W28 | not sure (UK 12?, 49%) | UK 12 (63%) | outside chart | UK 12 (58%) | UK 10 (M) (64%) |
 | W29 | UK 14 (63%) | UK 14 (53%) | outside chart | not sure (UK 14?, 46%) | UK 12 (L) (56%) |
 | W30 | UK 14 (53%) | UK 14 (64%) | outside chart | UK 14 (64%) | UK 12 (L) (70%) |
 | W31 | UK 16 (78%) | UK 16 (67%) | outside chart | UK 16 (59%) | UK 14 (XL) (57%) |
@@ -52,12 +52,12 @@ Of 55 cells, 18 are "not sure" and 11 are "outside chart".
 | Levi's | ASOS Design Petite | ASOS Design Tall | ASOS Design Curve | Next | Mango |
 | --- | --- | --- | --- | --- | --- |
 | W24 | not sure (UK 6?, 39%) | not sure (UK 4?, 38%) | outside chart | UK 4 (58%) | UK 4 (XXS) (58%) |
-| W25 | not sure (UK 8?, 46%) | not sure (UK 6?, 37%) | outside chart | not sure (UK 6?, 45%) | not sure (UK 6 (XS)?, 46%) |
-| W26 | not sure (UK 10?, 46%) | not sure (UK 8?, 45%) | outside chart | not sure (UK 8?, 40%) | not sure (UK 8 (S)?, 42%) |
+| W25 | not sure (UK 8?, 45%) | not sure (UK 6?, 36%) | outside chart | not sure (UK 6?, 45%) | not sure (UK 6 (XS)?, 46%) |
+| W26 | not sure (UK 10?, 45%) | not sure (UK 8?, 45%) | outside chart | not sure (UK 8?, 39%) | not sure (UK 8 (S)?, 42%) |
 | W27 | UK 10 (61%) | UK 10 (60%) | outside chart | not sure (UK 8?, 39%) | UK 8 (S) (58%) |
-| W28 | not sure (UK 12?, 50%) | UK 10 (56%) | outside chart | not sure (UK 10?, 48%) | not sure (UK 10 (M)?, 44%) |
+| W28 | not sure (UK 12?, 49%) | UK 10 (56%) | outside chart | not sure (UK 10?, 47%) | not sure (UK 10 (M)?, 44%) |
 | W29 | UK 12 (61%) | UK 12 (62%) | outside chart | UK 12 (52%) | UK 10 (M) (69%) |
-| W30 | not sure (UK 14?, 47%) | UK 12 (58%) | outside chart | UK 12 (56%) | UK 10 (M) (55%) |
+| W30 | not sure (UK 14?, 46%) | UK 12 (58%) | outside chart | UK 12 (56%) | UK 10 (M) (55%) |
 | W31 | UK 14 (53%) | UK 14 (64%) | outside chart | UK 14 (64%) | UK 12 (L) (70%) |
 | W32 | UK 16 (78%) | UK 16 (67%) | outside chart | UK 16 (59%) | UK 14 (XL) (57%) |
 | W33 | UK 16 (69%) | UK 16 (61%) | UK 18 (68%) | UK 16 (61%) | UK 14 (XL) (72%) |
