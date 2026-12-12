@@ -170,6 +170,27 @@ class Api(unittest.TestCase):
                                                          'query': RIGID}, 'A' * 22)
         self.assertEqual(status, 404)
 
+    # Shop search (issue #19)
+    def test_search_ranks_the_matching_style_first(self):
+        status, body = self.call('POST', '/api/search', {'query': 'super high rise ankle jeans'})
+        self.assertEqual(status, 200)
+        self.assertTrue(body['matched'])
+        self.assertEqual(body['results'][0]['id'], 'ribcage')
+        self.assertEqual(len(body['results']), 5)
+
+    def test_search_says_when_nothing_matches_well(self):
+        status, body = self.call('POST', '/api/search', {'query': 'zzzz qqqq'})
+        self.assertEqual((status, body['matched']), (200, False))
+
+    def test_search_refuses_other_clothing_and_bad_input(self):
+        self.assertEqual(self.call('POST', '/api/search', {'query': 'summer dress'})[0], 400)
+        for bad in ({'query': ''}, {'query': 42}, {'query': 'x' * 201}, {}):
+            self.assertEqual(self.call('POST', '/api/search', bad)[0], 400, bad)
+
+    def test_search_refuses_unexpected_fields(self):
+        status, body = self.call('POST', '/api/search', {'query': 'straight leg', 'height': 170})
+        self.assertEqual((status, body), (400, {'error': 'Unexpected field: height'}))
+
     # Delete my data (issue #5)
     def test_delete_removes_everything_the_shopper_stored(self):
         _, saved = self.save_pair()
@@ -329,6 +350,16 @@ class PublicFilesOnly(unittest.TestCase):
         for path in ('/../server.py', '/../data/fitting_room.db', '/%2e%2e/server.py', '/static/../server.py',
                      '/..%2fserver.py'):
             self.assertEqual(self.status(path), 404, path)
+
+    def test_every_style_has_its_images_and_the_fonts_are_served(self):
+        # The page builds image paths from product IDs, so a missing file would only show as a broken picture.
+        from recommendation_engine import CATALOG
+        for item in CATALOG:
+            for kind in ('flat', 'fabric'):
+                self.assertEqual(self.status(f"/img/{item['id']}-{kind}.jpg"), 200, item['id'] + kind)
+        for font in ('bodoni-moda-latin-400-normal', 'bodoni-moda-latin-400-italic', 'archivo-latin-400-normal',
+                     'archivo-latin-500-normal'):
+            self.assertEqual(self.status(f'/fonts/{font}.woff2'), 200, font)
 
     def test_no_folder_listings(self):
         self.assertEqual(self.status('/data/'), 404)

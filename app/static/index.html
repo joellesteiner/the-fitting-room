@@ -1,228 +1,911 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Fitting Room: find your starting size</title><style>
-:root{--ink:#202622;--sage:#355d49;--sage2:#91ab9a;--cream:#f7f6f1;--line:#e5e6df;--muted:#69716b;--clay:#b5583c;--amber:#c08a2e}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a7c3ae;outline-offset:2px}
-header{height:72px;display:flex;justify-content:space-between;align-items:center;padding:0 max(4vw,22px);border-bottom:1px solid var(--line);background:#fff}
-.brand{font-family:Georgia,serif;font-size:28px;letter-spacing:-1.5px}.subbrand{font-size:10px;letter-spacing:2px;color:var(--sage);font-weight:bold}
-.wrap{max-width:1220px;margin:auto;padding:30px 26px 70px}
-.headline{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:18px}
-.kicker{font-size:11px;font-weight:bold;letter-spacing:2px;color:var(--sage)}
-h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-1.4px}h1{font-size:clamp(34px,4.4vw,56px);margin:10px 0 6px;line-height:1.05}h2{font-size:clamp(27px,2.8vw,38px);line-height:1.12;margin:8px 0 12px}
-.headline p,.hint{color:var(--muted);line-height:1.55}.headline p{max-width:600px;margin:0}
-.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
-.step{border:0;border-top:3px solid #d5dcd3;background:none;text-align:left;color:#9ca69e;padding:12px 0;font-size:11px;letter-spacing:1px;font-weight:bold}
-.step.active{border-color:var(--sage);color:var(--sage)}.step.done{border-color:var(--sage2);color:#506a58}
-.layout{display:grid;grid-template-columns:44% 56%;min-height:560px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 44px #233a290c}
-.art{position:relative;background:#e5e9e4;display:flex;align-items:center;justify-content:center;min-height:500px;overflow:hidden;padding:60px 34px 40px}
-.art.shop{background:#e4e1d8}.art.result{background:#324f40}.art.abstain{background:#5b4a3a}
-.art .tiny{position:absolute;top:24px;left:25px;font-size:10px;letter-spacing:1.8px;font-weight:bold;color:#526457}.art.result .tiny,.art.abstain .tiny{color:#f2f5f0}
-.art .digit{position:absolute;right:24px;bottom:8px;font-family:Georgia,serif;font-size:96px;color:#ffffff5c;pointer-events:none}
-.jeans{width:min(66%,320px);filter:drop-shadow(0 25px 25px #17231b35)}
-.chart{width:100%;max-width:440px;color:#f2f5f0}.chart[hidden]{display:none}
-.chart .ctitle{font-size:12px;letter-spacing:1.6px;font-weight:bold;margin-bottom:6px;opacity:.85}
-.chart .csub{font-size:13px;opacity:.8;margin-bottom:18px;line-height:1.45}
-.bars{position:relative;display:flex;align-items:flex-end;gap:12px;height:260px;border-bottom:2px solid #ffffff55;padding-top:24px}
-.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
-.bar .fill{width:100%;background:#ffffff40;border-radius:6px 6px 0 0;transition:height .7s cubic-bezier(.2,.8,.2,1)}
-.bar.top .fill{background:#f2f5f0}.art.abstain .bar.top .fill{background:#e8c9a0}
-.bar .val{font-size:15px;font-weight:bold;margin-bottom:6px}.bar.top .val{font-size:19px}
-.bar .lab{position:absolute;bottom:-28px;font-size:14px;font-weight:bold}
-.bar .ghost{position:absolute;bottom:0;width:100%;border:2px dashed #ffffff8c;border-bottom:0;border-radius:6px 6px 0 0;transition:height .7s}
-.thresh{position:absolute;left:0;right:0;border-top:2px dashed #e8c9a0;font-size:10px;letter-spacing:1px;color:#e8c9a0;font-weight:bold}
-.thresh span{position:absolute;right:0;top:-16px}
-.legend{display:flex;gap:16px;margin-top:40px;font-size:11px;opacity:.85}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
-.panel{padding:clamp(24px,3.6vw,52px);display:flex;flex-direction:column;justify-content:center}
-[hidden]{display:none!important}
-.field{margin:11px 0}.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px}
-.field select,.field input{width:100%;border:1px solid #d7ddd6;border-radius:8px;background:#fff;padding:13px;color:var(--ink)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#fff;border:1px solid #d6ddd6;border-radius:9px;padding:10px 13px;color:#536258}
-.chip.selected{background:var(--sage);border-color:var(--sage);color:#fff}
-.primary{margin-top:18px;border:0;background:var(--sage);color:#fff;padding:15px 21px;border-radius:8px;font-weight:bold;text-align:left;display:flex;justify-content:space-between;gap:12px;min-height:50px}
-.primary:disabled{opacity:.6;cursor:wait}.secondary{border:0;background:none;text-align:left;color:var(--sage);padding:10px 0}
-.row{display:flex;gap:18px;flex-wrap:wrap}
-.micro{font-size:11px;color:#7a827a;line-height:1.5;margin-top:14px}.micro a{color:var(--sage)}
-.error{color:#963c34;background:#fff1ed;padding:11px;border-radius:8px;font-size:13px;margin-top:12px}
-.pill{display:inline-block;margin-top:10px;border-radius:99px;padding:8px 12px;font-size:11px;font-weight:bold;align-self:flex-start;letter-spacing:.5px}
-.pill.ok{background:#e6efe7;color:#315b42}.pill.no{background:#f6e9dc;color:#7a4a22}
-.bigsize{font-family:Georgia,serif;font-size:clamp(64px,7.5vw,96px);letter-spacing:-4px;margin:6px 0 0;line-height:1}
-.conf{font-size:20px;font-weight:bold;color:var(--sage);margin:6px 0 2px}.conf.no{color:#7a4a22}
-.meter{height:10px;background:#eef0ea;border-radius:99px;position:relative;margin:10px 0 4px;overflow:visible}
-.meter .m{height:100%;border-radius:99px;background:var(--sage);transition:width .7s}.meter.no .m{background:var(--amber)}
-.meter .t{position:absolute;left:50%;top:-5px;bottom:-5px;border-left:2px dashed #7a827a}
-.mlab{display:flex;justify-content:space-between;font-size:10px;color:#7a827a;letter-spacing:.5px}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.compare>div{background:#f5f6f2;padding:13px;border-radius:10px}
-.compare small{display:block;color:#6e786f;font-size:10px;letter-spacing:1px;margin-bottom:6px}.compare b{font-size:15px}
-.notice{border-left:3px solid #a0b5a1;padding-left:13px;font-size:13px;color:#566159;line-height:1.6;margin:8px 0}
-.notice.no{border-color:#d1a77a}
-.reasons{margin:8px 0;padding-left:18px;font-size:14px;line-height:1.6;color:#4f463c}
-.formula{font-family:Consolas,Menlo,monospace;font-size:12px;background:#f5f6f2;border-radius:8px;padding:12px;line-height:1.7;color:#3f4a42;margin-top:12px}
-.below{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 24px}
-.below summary{font-weight:bold;cursor:pointer;color:var(--sage)}.below p{font-size:13px;line-height:1.6;color:#525d54}
-.footer{margin-top:22px;display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#818981}.footer a,.below a{color:var(--sage)}
-@media(max-width:760px){.wrap{padding:22px 14px}.headline{display:block}.layout{grid-template-columns:1fr}.art{min-height:300px}.jeans{width:35%}.bars{height:180px}.panel{padding:24px}.subbrand{display:none}.step{font-size:9px}.compare{grid-template-columns:1fr}}
-</style></head><body>
-<header><div class="brand">the fitting room.</div><div class="subbrand">YOUR WARDROBE IS YOUR SIZE GUIDE</div></header>
-<main class="wrap">
-<div class="headline"><div><div class="kicker">NO TAPE MEASURE · NO BODY SCAN · NO HEIGHT OR WEIGHT</div><h1>Good fit starts with what you own.</h1><p>Tell us about jeans you already wear. We give you a starting size with an honest confidence score, or tell you when we are not sure.</p></div><span class="micro">UNIVERSITY RESEARCH PROTOTYPE<br>ILLUSTRATIVE MODEL, NOT A VERIFIED FIT PREDICTION</span></div>
-<nav class="stepper" aria-label="Shopping progress">
-<button class="step active" id="step1" type="button">01 &nbsp; YOUR WARDROBE</button>
-<button class="step" id="step2" type="button">02 &nbsp; YOUR NEXT PAIR</button>
-<button class="step" id="step3" type="button">03 &nbsp; YOUR SIZE</button>
-<button class="step" id="step4" type="button">04 &nbsp; AFTER DELIVERY</button></nav>
-<div class="layout">
-<div class="art" id="art"><span class="tiny" id="artlabel">THE PIECE YOU ALREADY OWN</span>
-<svg class="jeans" id="jeans" viewBox="0 0 330 430" role="img" aria-label="Illustrated blue denim jeans"><defs><linearGradient id="denim" x1="0" x2="1"><stop stop-color="#8796a1"/><stop offset="1" stop-color="#4b657b"/></linearGradient></defs><path d="M62 33 L269 33 258 181 293 391 206 404 165 217 123 404 37 391 72 181Z" fill="url(#denim)" stroke="#364d60" stroke-width="3"/><path d="M63 60 L267 60 M165 65 L165 217 M81 88 Q105 120 127 97 M207 97 Q228 120 250 88" stroke="#b2c0ca" stroke-width="3" fill="none"/><path d="M81 36 V86 M247 36 V86 M153 33 V59 M183 33 V59 M51 380 L123 391 M208 391 L281 380" stroke="#c0cad0" stroke-width="3" fill="none"/></svg>
-<div class="chart" id="chart" hidden><div class="ctitle" id="ctitle">OUR BELIEF ABOUT YOUR SIZE</div><div class="csub" id="csub"></div><div class="bars" id="bars"></div><div class="legend" id="legend"></div></div>
-<span class="digit" id="digit">01</span></div>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indigo Yard demo shop</title>
+<style>
+/* Fonts ship with the app (SIL Open Font License, see fonts/LICENSE-fonts.txt), so nothing loads from outside. */
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 
-<section class="panel" id="page1"><div class="kicker">STEP 01 / START WITH SOMETHING FAMILIAR</div><h2>Which jeans already work for you?</h2><p class="hint">Just your usual pair and how they feel. Nothing about your body.</p>
-<div class="field"><label for="owned">Your reference garment</label><select id="owned"><option value="501">Levi's 501 Original Jeans</option></select></div>
-<div class="field"><label for="ownedSize">Size you own</label><select id="ownedSize"><option>24</option><option>25</option><option>26</option><option>27</option><option selected>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option></select></div>
-<div class="field"><label>How do they feel?</label><div class="chips" id="feel"><button class="chip" data-v="-2">A little tight</button><button class="chip selected" data-v="0">Just right</button><button class="chip" data-v="2">A little loose</button></div></div>
-<button class="primary" id="save">Save to my wardrobe <span>→</span></button>
-<div class="error" id="saveError" role="alert" hidden></div>
-<p class="micro" id="wardrobeNote" aria-live="polite">Saved under a random ID kept in this browser. No name, email or body data.</p>
-<button class="secondary" id="forget" type="button" hidden>Delete my data</button>
-<div class="micro">Size logic uses <a href="https://www.levi.com/GB/en_GB/info/sizechart" target="_blank" rel="noopener">Levi's official UK size guide</a>.</div></section>
+:root {
+  --ink: #0e1a2f;          /* deep indigo, close to black: text and the main button */
+  --grey: #555d69;         /* secondary text, 6.6:1 on white */
+  --line: #e3e3e0;
+  --surface: #f3f3f1;
+  --stitch: #c98a2b;       /* topstitch thread: outlines and lines only */
+  --stitch-text: #7a4f0e;  /* the thread colour dark enough for text */
+  --error: #9a2f22;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --ui: "Archivo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-<section class="panel" id="page2" hidden><div class="kicker">STEP 02 / DESCRIBE WHAT YOU WANT NEXT</div><h2>What are you shopping for?</h2><p class="hint">Describe it in your own words. Our language model matches it to a product we hold fit data for.</p>
-<div class="field"><label for="query">Describe your next pair</label><input id="query" value="classic straight leg rigid non stretch jeans"></div>
-<div class="field"><label>Or pick a style</label><div class="chips" id="presets">
-<button class="chip preset selected" data-q="classic straight leg rigid non stretch jeans">Classic rigid</button>
-<button class="chip preset" data-q="501 90s loose straight mid rise jeans">’90s loose</button>
-<button class="chip preset" data-q="501 curve extra room thigh touch stretch jeans">Curve</button>
-<button class="chip preset" data-q="ribcage super high rise ankle straight jeans">Ribcage</button>
-<button class="chip preset" data-q="724 slim high rise straight jeans">724 slim</button></div></div>
-<div class="field"><label>How should they feel?</label><div class="chips" id="intent"><button class="chip" data-v="fitted">Fitted</button><button class="chip selected" data-v="regular">Regular</button><button class="chip" data-v="relaxed">Relaxed</button><button class="chip" data-v="oversized">Oversized</button></div></div>
-<button class="primary" id="find">Find my size <span>→</span></button><button class="secondary" id="back">← Edit my wardrobe</button>
-<div class="error" id="error" role="alert" hidden></div></section>
+/* Header */
+.demo-bar { margin: 0; background: var(--ink); color: #fff; font-size: 13px; text-align: center; padding: 7px 16px; letter-spacing: .02em; }
+.masthead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 22px 40px; border-bottom: 1px solid var(--line); }
+.wordmark { grid-column: 2; font-family: var(--display); font-size: 30px; letter-spacing: .32em; text-decoration: none; padding-left: .32em; white-space: nowrap; }
+.masthead-tools { grid-column: 3; display: flex; justify-content: flex-end; align-items: center; gap: 22px; font-size: 14px; white-space: nowrap; }
+.search { grid-column: 1; grid-row: 1; position: relative; max-width: 340px; }
+.search input { width: 100%; border: 0; border-bottom: 1px solid var(--ink); padding: 6px 0; background: none; }
+.search input::placeholder { color: var(--grey); }
+.search-results { position: absolute; z-index: 5; top: calc(100% + 10px); left: 0; width: min(380px, 90vw); background: #fff; border: 1px solid var(--line); padding: 10px; box-shadow: 0 20px 40px rgba(14, 26, 47, .10); }
+.search-results p { margin: 4px 6px 8px; font-size: 13px; color: var(--grey); }
+.search-results button { display: flex; width: 100%; justify-content: space-between; gap: 12px; padding: 10px 6px; border: 0; background: none; text-align: left; }
+.search-results button:hover { background: var(--surface); }
+.search-results small { color: var(--grey); }
+.text-button { border: 0; background: none; padding: 4px 0; text-decoration: underline; text-underline-offset: 4px; }
 
-<section class="panel" id="page3" hidden><div class="kicker" id="k3">STEP 03 / YOUR SIZE STARTING POINT</div>
-<div id="okBlock"><span class="pill ok">CONFIDENT ENOUGH TO RECOMMEND</span><div class="bigsize" id="resultSize">W29</div><div class="conf" id="confText">56% confident</div></div>
-<div id="noBlock" hidden><span class="pill no">NOT SURE, SO WE WILL NOT GUESS</span><h2 style="margin-top:12px">We'd rather not guess this one.</h2><div class="conf no" id="confTextNo">Top size only 33% likely</div></div>
-<div class="meter" id="meter"><div class="m" id="meterFill" style="width:0"></div><div class="t" title="50% bar"></div></div><div class="mlab"><span>0%</span><span>WE RECOMMEND ONLY ABOVE 50%</span><span>100%</span></div>
-<div class="compare"><div><small>YOU OWN</small><b id="ownedSummary">501 Original · W28</b></div><div><small>YOU WANT</small><b id="newSummary">New pair</b></div></div>
-<p class="notice" id="plain"></p><ul class="reasons" id="reasons" hidden></ul>
-<p class="micro" id="abstainLink" hidden>Instead, check the <a href="https://www.levi.com/GB/en_GB/info/sizechart" target="_blank" rel="noopener">official Levi's size guide</a> or try a cut closer to the jeans you own.</p>
-<button class="primary" id="toReport">I bought it: report how it fits <span>→</span></button>
-<div class="row"><button class="secondary" id="again">↻ Try another style</button><button class="secondary" id="edit">← Edit wardrobe</button></div></section>
+/* Product: images on the left, sticky details on the right */
+.product { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr); }
+/* Tall images stacked down the left while the details stay in view on the right, as on fashion sites. */
+.gallery { display: grid; grid-template-columns: 1fr; gap: 2px; background: #fff; }
+.gallery figure { margin: 0; aspect-ratio: 4 / 5; background: var(--surface); overflow: hidden; position: relative; }
+.gallery figure.wide { aspect-ratio: 16 / 10; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery figcaption { position: absolute; left: 14px; bottom: 12px; font-size: 12px; background: rgba(255, 255, 255, .9); padding: 2px 8px; }
 
-<section class="panel" id="page4" hidden><div class="kicker">STEP 04 / REPORT REAL FIT AFTER DELIVERY</div><h2>How did they fit?</h2><p class="hint">Your report is evidence. We update our belief with Bayes' rule, so next time we start closer.</p>
-<div class="field"><label for="worn">Size you received</label><select id="worn"></select></div>
-<div class="field"><label>How do they fit?</label><div class="chips" id="reportChips"><button class="chip" data-v="tight">Too tight</button><button class="chip" data-v="right">Just right</button><button class="chip" data-v="loose">Too loose</button></div></div>
-<div id="updateOut" hidden><div class="compare"><div><small>BEFORE YOUR REPORT</small><b id="beforeText"></b></div><div><small>AFTER YOUR REPORT</small><b id="afterText"></b></div></div>
-<p class="notice" id="updatePlain"></p><div class="formula" id="formula"></div></div>
-<p class="micro">Fit reports are opt in, stored against this garment only, and never include body measurements.</p>
-<div class="row"><button class="secondary" id="back3">← Back to my size</button><button class="secondary" id="restart">Start again</button></div></section>
+.details { padding: 56px 56px 40px; }
+.details-inner { position: sticky; top: 32px; max-width: 440px; }
+.maker { margin: 0; font-size: 13px; color: var(--grey); letter-spacing: .04em; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; letter-spacing: -.01em; margin: 10px 0 14px; }
+.blurb { margin: 0 0 30px; color: var(--grey); max-width: 38ch; }
+
+.size-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-size: 14px; }
+.size-head h2 { font: 500 14px var(--ui); margin: 0; }
+.sizes { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.size { position: relative; padding: 13px 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; font-size: 14px; }
+.size:hover { background: var(--surface); }
+.size[aria-pressed="true"] { background: var(--ink); color: #fff; }
+/* Our pick: a line of topstitching around the size, the one decorative flourish on the page. */
+.size.fits::after { content: ""; position: absolute; inset: 4px; border: 2px dashed var(--stitch); pointer-events: none; }
+.size-note { min-height: 26px; margin: 12px 0 0; font-size: 14px; }
+.size-note.fits { color: var(--stitch-text); }
+.size-note.not-sure { color: var(--grey); }
+
+.find { display: flex; width: 100%; justify-content: space-between; align-items: center; margin: 22px 0 10px; padding: 16px 18px; background: #fff; border: 1px solid var(--ink); font-weight: 500; }
+.find:hover { background: var(--surface); }
+.find small { color: var(--grey); font-weight: 400; }
+.add { display: block; width: 100%; padding: 17px; background: var(--ink); color: #fff; border: 0; font-weight: 500; letter-spacing: .02em; }
+.add:hover { background: #1d2c47; }
+.inline-msg { font-size: 14px; color: var(--grey); margin: 10px 0 0; min-height: 22px; }
+
+.facts { margin: 26px 0 0; border-top: 1px solid var(--line); }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.facts dt { color: var(--grey); }
+.facts dd { margin: 0; text-align: right; }
+.report-card { margin-top: 22px; padding: 16px 18px; background: var(--surface); font-size: 14px; }
+.report-card p { margin: 0 0 8px; }
+.privacy { margin-top: 22px; font-size: 13px; color: var(--grey); }
+
+/* Editorial band */
+.story { position: relative; margin-top: 2px; min-height: 520px; display: grid; align-items: end; color: #fff; overflow: hidden; }
+.story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.story::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 26, 47, 0) 30%, rgba(14, 26, 47, .82) 100%); z-index: 1; }
+.story-text { position: relative; z-index: 2; padding: 56px; max-width: 760px; }
+.story h2 { font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(36px, 5vw, 68px); line-height: 1.02; margin: 0 0 16px; }
+.story p { margin: 0; max-width: 52ch; font-size: 16px; }
+
+/* Other styles */
+.others { padding: 72px 40px 24px; }
+.section-title { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 3vw, 38px); margin: 0 0 28px; }
+.style-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.style-card { display: flex; flex-direction: column; justify-content: flex-start; border: 0; background: none; padding: 0 0 12px; text-align: left; }
+.style-card .thumb { aspect-ratio: 4 / 5; background: var(--surface); overflow: hidden; }
+.style-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.style-card:hover img { transform: scale(1.03); }
+.style-card span { display: block; margin: 12px 12px 0; font-family: var(--display); font-size: 20px; }
+.style-card small { display: block; margin: 2px 12px 0; color: var(--grey); }
+.style-card[aria-current="true"] span { text-decoration: underline; text-decoration-color: var(--stitch); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* How we worked this out */
+.workings { margin: 48px 40px 80px; padding-top: 48px; border-top: 1px solid var(--ink); }
+.workings-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+.workings ol { padding-left: 20px; margin: 0; }
+.workings li { margin-bottom: 10px; max-width: 60ch; }
+.chart-caption { color: var(--grey); margin: 0 0 18px; max-width: 52ch; }
+.plot { position: relative; height: 240px; display: flex; align-items: flex-end; gap: 14px; padding-left: 48px; border-bottom: 1px solid var(--ink); }
+.plot .bar { flex: 1; position: relative; height: 100%; }
+.plot .fill, .plot .ghost { position: absolute; left: 0; right: 0; bottom: 0; }
+.plot .fill { background: #d9dbe0; transition: height .5s ease; }
+.plot .bar.top .fill { background: var(--ink); }
+.plot .ghost { border: 1.5px dashed var(--grey); border-bottom: 0; }
+.plot .val { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 600; }
+.plot .lab { position: absolute; left: 0; right: 0; bottom: -28px; text-align: center; font-size: 13px; }
+.plot .bar-line { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--stitch); }
+.plot .bar-line span { position: absolute; left: 0; top: -11px; font-size: 12px; color: var(--stitch-text); background: #fff; padding-right: 6px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 42px; font-size: 13px; color: var(--grey); }
+.chart-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+details { margin-top: 18px; }
+summary { cursor: pointer; font-weight: 500; }
+.maths { font-family: var(--display); font-size: 17px; background: var(--surface); padding: 14px; overflow-x: auto; }
+
+/* Find my size panel */
+.backdrop { position: fixed; inset: 0; background: rgba(14, 26, 47, .4); z-index: 10; }
+.panel { position: fixed; z-index: 11; top: 0; right: 0; bottom: 0; width: min(480px, 100%); background: #fff; overflow-y: auto; padding: 36px 36px 48px; }
+.panel h2 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1.08; margin: 0 48px 10px 0; }
+.panel .lead { color: var(--grey); margin: 0 0 26px; }
+.close { position: absolute; top: 22px; right: 22px; width: 40px; height: 40px; border: 1px solid var(--line); background: #fff; font-size: 20px; line-height: 1; }
+fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+legend, .label { display: block; font-weight: 500; margin-bottom: 10px; font-size: 14px; }
+.field { margin-bottom: 22px; }
+.field select { width: 100%; padding: 12px; border: 1px solid var(--line); background: #fff; }
+.owned { display: flex; gap: 14px; align-items: center; padding: 10px; background: var(--surface); margin-bottom: 22px; }
+.owned img { width: 56px; height: 70px; object-fit: cover; }
+.owned b { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; }
+.owned small { color: var(--grey); }
+.choices { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.choices label { position: relative; flex: 1 1 auto; }
+.choices input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.choices span { display: block; text-align: center; padding: 11px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14px; }
+.choices input:checked + span { background: var(--ink); color: #fff; }
+.choices input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.remember { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--grey); margin-bottom: 24px; }
+.remember input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--ink); }
+.saved-pair { background: var(--surface); padding: 14px; font-size: 14px; margin-bottom: 22px; }
+.primary { display: block; width: 100%; padding: 16px; background: var(--ink); color: #fff; border: 0; font-weight: 500; }
+.primary:hover { background: #1d2c47; }
+.primary:disabled { opacity: .6; cursor: wait; }
+.secondary { display: block; width: 100%; margin-top: 10px; padding: 14px; background: #fff; border: 1px solid var(--line); }
+.secondary:hover { background: var(--surface); }
+.your-data { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--grey); }
+.your-data p { margin: 0 0 6px; }
+.data-note { font-size: 14px; margin: 14px 0 0; }
+.data-note:empty { display: none; }
+.error { color: var(--error); background: #fbefed; padding: 10px 12px; font-size: 14px; }
+.answer { text-align: center; padding: 26px 0 10px; }
+.answer .size-big { display: inline-block; font-family: var(--display); font-size: 120px; line-height: 1; margin: 0 0 22px; padding: 8px 26px 16px; outline: 2px dashed var(--stitch); outline-offset: 8px; }
+.answer .chance { font-size: 17px; margin: 6px 0 4px; }
+.answer .chance strong { font-family: var(--display); font-weight: 400; font-size: 30px; margin-right: 4px; }
+.answer .basis { color: var(--grey); font-size: 14px; margin: 0 auto 28px; max-width: 34ch; }
+.unsure { border-left: 2px dashed var(--stitch); padding: 4px 0 4px 18px; margin: 10px 0 26px; }
+.unsure p { margin: 0 0 10px; }
+.unsure ul { margin: 0 0 10px; padding-left: 18px; color: var(--grey); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 18px 0; }
+.compare div { background: var(--surface); padding: 14px; }
+.compare small { display: block; color: var(--grey); }
+.compare b { font-family: var(--display); font-weight: 400; font-size: 26px; }
+
+.footer { padding: 28px 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--grey); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 960px) {
+  .masthead { grid-template-columns: 1fr auto; padding: 16px 20px; }
+  .wordmark { grid-column: 1; font-size: 20px; letter-spacing: .2em; padding-left: 0; }
+  .masthead-tools { grid-column: 2; gap: 16px; }
+  .search { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+  .product, .workings-grid { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .gallery figure { scroll-snap-align: start; }
+  .gallery figure.wide { grid-column: auto; aspect-ratio: 4 / 5; }
+  .details { padding: 28px 20px 8px; }
+  .details-inner { position: static; max-width: none; }
+  .story { min-height: 420px; }
+  .story-text { padding: 28px 20px; }
+  .others { padding: 56px 20px 16px; }
+  .style-row { grid-template-columns: repeat(5, 62%); overflow-x: auto; scroll-snap-type: x mandatory; }
+  .style-card { scroll-snap-align: start; }
+  .workings { margin: 40px 20px 64px; }
+  .workings-grid { gap: 40px; }
+  .panel { width: 100%; top: auto; max-height: 94vh; padding: 28px 20px 36px; }
+  .footer { padding: 24px 20px; }
+}
+@media (max-width: 420px) { .sizes { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 360px) { .wordmark { font-size: 17px; letter-spacing: .12em; } .masthead-tools { gap: 12px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<p class="demo-bar">Demo shop for a university prototype. Nothing here is for sale, and no real retailer is involved.</p>
+
+<header class="masthead">
+  <form class="search" id="searchForm" role="search">
+    <label class="visually-hidden" for="searchInput">Search jeans in your own words</label>
+    <input id="searchInput" type="search" placeholder="Search, for example: high rise ankle" autocomplete="off" maxlength="200">
+    <div class="search-results" id="searchResults" hidden></div>
+  </form>
+  <a class="wordmark" href="#501" aria-label="Indigo Yard demo shop">INDIGO YARD</a>
+  <div class="masthead-tools">
+    <button class="text-button" id="wardrobeLink" type="button">Saved pair</button>
+    <span aria-label="Bag, empty">Bag (0)</span>
+  </div>
+</header>
+
+<main>
+  <section class="product" aria-labelledby="productName">
+    <div class="gallery" id="gallery"></div>
+
+    <div class="details">
+      <div class="details-inner">
+        <p class="maker">Levi's, straight leg jeans</p>
+        <h1 id="productName">501 Original</h1>
+        <p class="blurb" id="blurb"></p>
+
+        <div class="size-head">
+          <h2 id="sizeHeading">Waist</h2>
+          <a id="chartLink" href="https://www.levi.com/GB/en_GB/info/sizechart" target="_blank" rel="noopener">Size chart</a>
+        </div>
+        <div class="sizes" id="sizes" role="group" aria-labelledby="sizeHeading"></div>
+        <p class="size-note" id="sizeNote" aria-live="polite"></p>
+
+        <button class="find" id="findButton" type="button"><span>Find my size</span><small>from jeans you own</small></button>
+        <button class="add" id="addButton" type="button">Add to bag</button>
+        <p class="inline-msg" id="addMsg" aria-live="polite"></p>
+
+        <div class="report-card" id="reportCard" hidden>
+          <p>Already bought these? Tell us how they fitted and the next suggestion starts closer.</p>
+          <button class="text-button" id="openReport" type="button">Report how they fitted</button>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Fit</dt><dd id="factFit"></dd></div>
+          <div><dt>Stretch</dt><dd id="factStretch"></dd></div>
+          <div><dt>Compared with your 501s</dt><dd id="factCompare"></dd></div>
+        </dl>
+        <p class="privacy">We never ask for height, weight or measurements. Only the jeans you already own.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" aria-labelledby="storyHeading">
+    <img id="storyImg" alt="">
+    <div class="story-text">
+      <h2 id="storyHeading">Your wardrobe is the tape measure.</h2>
+      <p>Tell us about a pair that already fits and we suggest a size, with an honest chance that it is right. When we are not sure, we say so instead of guessing.</p>
+    </div>
+  </section>
+
+  <section class="others" aria-labelledby="othersHeading">
+    <h2 class="section-title" id="othersHeading">More straight leg jeans</h2>
+    <div class="style-row" id="styleRow"></div>
+  </section>
+
+  <section class="workings" id="workings" aria-labelledby="workingsHeading" hidden>
+    <h2 class="section-title" id="workingsHeading">How we worked this out</h2>
+    <div class="workings-grid">
+      <div>
+        <p class="chart-caption" id="chartCaption"></p>
+        <div class="plot" id="plot" role="img" aria-label=""></div>
+        <div class="chart-legend" id="chartLegend"></div>
+      </div>
+      <div>
+        <ol id="steps"></ol>
+        <details>
+          <summary>Limits of this prototype</summary>
+          <ul id="limits"></ul>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Indigo Yard is a demo shop built for a university project. Product images are illustrations drawn in code.</span>
+  <span>Size suggestions by The Fitting Room prototype</span>
+</footer>
+
+<!-- Find my size panel. It is a dialog: focus moves into it and Escape closes it. -->
+<div class="backdrop" id="backdrop" hidden></div>
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
+  <button class="close" id="closePanel" type="button" aria-label="Close">&times;</button>
+
+  <!-- Screen 1: the pair you own -->
+  <form id="askScreen">
+    <h2 id="panelTitle">Find your size</h2>
+    <p class="lead">Tell us about a pair you already wear. Nothing about your body.</p>
+    <div class="saved-pair" id="savedPair" hidden></div>
+    <div id="pairFields">
+      <div class="owned"><img src="img/501-flat.jpg" alt=""><div><b>501 Original</b><small>The jeans you own</small></div></div>
+      <div class="field">
+        <label class="label" for="ownedSize">Their waist size</label>
+        <select id="ownedSize"></select>
+      </div>
+      <fieldset>
+        <legend>How do they feel?</legend>
+        <div class="choices">
+          <label><input type="radio" name="feel" value="-2"><span>A little tight</span></label>
+          <label><input type="radio" name="feel" value="0" checked><span>Just right</span></label>
+          <label><input type="radio" name="feel" value="2"><span>A little loose</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <fieldset>
+      <legend>How do you want these to feel?</legend>
+      <div class="choices">
+        <label><input type="radio" name="intent" value="fitted"><span>Fitted</span></label>
+        <label><input type="radio" name="intent" value="regular" checked><span>Regular</span></label>
+        <label><input type="radio" name="intent" value="relaxed"><span>Relaxed</span></label>
+        <label><input type="radio" name="intent" value="oversized"><span>Oversized</span></label>
+      </div>
+    </fieldset>
+    <label class="remember" id="rememberRow"><input type="checkbox" id="remember"><span>Remember this pair on this device. Stored under a random ID, with no name or email.</span></label>
+    <button class="primary" id="askSubmit" type="submit">Find my size</button>
+    <p class="error" id="askError" role="alert" hidden></p>
+    <div class="your-data" id="yourData" hidden>
+      <p>This device has data saved with us under a random ID.</p>
+      <button class="text-button" id="forget" type="button">Delete my data</button>
+    </div>
+    <p class="data-note" id="dataNote" aria-live="polite"></p>
+  </form>
+
+  <!-- Screen 2: the answer -->
+  <div id="answerScreen" hidden>
+    <h2 id="answerTitle"></h2>
+    <div id="answerBody" aria-live="polite"></div>
+    <button class="primary" id="selectSize" type="button"></button>
+    <button class="secondary" id="seeWorkings" type="button">How we worked this out</button>
+    <button class="secondary" id="changeAnswers" type="button">Change my answers</button>
+  </div>
+
+  <!-- Screen 3: fit report after delivery -->
+  <form id="reportScreen" hidden>
+    <h2>How did they fit?</h2>
+    <p class="lead">Your report is evidence. We update our estimate with Bayes' rule, so the next suggestion starts closer.</p>
+    <div class="field">
+      <label class="label" for="wornSize">Size you received</label>
+      <select id="wornSize"></select>
+    </div>
+    <fieldset>
+      <legend>How do they fit?</legend>
+      <div class="choices">
+        <label><input type="radio" name="fit" value="tight"><span>Too tight</span></label>
+        <label><input type="radio" name="fit" value="right" checked><span>Just right</span></label>
+        <label><input type="radio" name="fit" value="loose"><span>Too loose</span></label>
+      </div>
+    </fieldset>
+    <button class="primary" id="reportSubmit" type="submit">Send fit report</button>
+    <p class="error" id="reportError" role="alert" hidden></p>
+    <div id="reportResult" aria-live="polite" hidden></div>
+  </form>
 </div>
 
-<div class="below" id="technical" hidden><details><summary>Behind the recommendation · how the AI works and its limits</summary><div id="techbody"></div>
-<p><b>Three layers.</b> 1) NLP retrieval: TF IDF matches your words to a catalogue product. 2) A transparent chart rule turns the size you own into a starting size. 3) Probabilistic reasoning: a Bayesian belief over sizes gives the confidence, abstains below 50%, and updates when you report real fit. How shoppers report fit is learned from 8,774 real purchase pairs (ModCloth); on unseen shoppers the stated confidence was on average within 3 points of the real hit rate. Belief width and the 50% bar are design choices a pilot will tune.</p></details></div>
-<div class="footer"><span>University prototype · offline catalogue of 5 Levi's styles · source links included</span><a href="https://www.levi.com/GB/en_GB/info/sizechart" target="_blank" rel="noopener">Official Levi's size guide ↗</a></div>
-</main>
 <script>
-const el=id=>document.getElementById(id);
-let saved=null,feel=0,intention='regular',last=null,reportVal=null;
-const LABEL={'-2':'a little tight','0':'just right','2':'a little loose'};
-function navigate(n){if(n>1&&!saved)return;if(n>=3&&!last)return;
- [1,2,3,4].forEach(i=>{el('page'+i).hidden=i!==n;el('step'+i).classList.toggle('active',i===n);el('step'+i).classList.toggle('done',i<n)});
- el('digit').textContent='0'+n;
- el('artlabel').textContent=['','YOUR WARDROBE REFERENCE','YOUR NEXT PAIR','WHAT THE MODEL BELIEVES','UPDATING THE BELIEF'][n];
- const abst=last&&last.decision==='abstain'&&n===3;
- el('art').className='art '+(n===2?'shop':n>=3?(abst?'abstain':'result'):'');
- el('jeans').style.display=n>=3?'none':'';el('chart').hidden=n<3;
- el('technical').hidden=n<3;
- if(n===3&&last)drawChart(last,null);
- if(n===4)setupReport();
- window.scrollTo({top:0,behavior:'instant'})}
-function chips(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('selected',x===b));fn(b.dataset.v)})}
-chips('feel',v=>feel=Number(v));chips('intent',v=>intention=v);chips('presets',()=>{});
-document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{el('query').value=b.dataset.q}));
-chips('reportChips',v=>{reportVal=v;sendReport()});
-// The pseudonymous shopper ID lives in this browser only. Storage can be blocked, so every access is guarded.
-const ID_KEY='fittingRoomShopper';
-function getShopper(){try{return localStorage.getItem(ID_KEY)}catch(e){return null}}
-function setShopper(v){try{v?localStorage.setItem(ID_KEY,v):localStorage.removeItem(ID_KEY)}catch(e){}}
-function showForget(){el('forget').hidden=!getShopper()}
-function shopperHeaders(){const h={'Content-Type':'application/json'};const id=getShopper();if(id)h['X-Shopper-Id']=id;return h}
-async function postWardrobe(pair){return fetch('/api/wardrobe',{method:'POST',headers:shopperHeaders(),body:JSON.stringify(pair)})}
-el('save').onclick=async()=>{el('saveError').hidden=true;
- const pair={product_id:el('owned').value,size:Number(el('ownedSize').value),feel};
- try{let r=await postWardrobe(pair);
-  if(r.status===404){setShopper(null);r=await postWardrobe(pair)} // the saved ID no longer exists on the server
-  const d=await r.json();if(!r.ok)throw Error(d.error||'Could not save');
-  setShopper(d.shopper_id);showForget();el('wardrobeNote').textContent=`Your wardrobe holds ${d.pairs.length} saved pair${d.pairs.length===1?'':'s'}, under a random ID kept in this browser.`;
-  saved={size:pair.size,feel};last=null;navigate(2)}
- catch(e){el('saveError').textContent='Could not save your pair: '+e.message;el('saveError').hidden=false}};
-// On return visits, start from the most recently saved pair.
-(async()=>{if(!getShopper())return;
- try{const r=await fetch('/api/wardrobe',{headers:shopperHeaders()});
-  if(r.status===404){setShopper(null);return}
-  const d=await r.json();if(!r.ok)return;showForget();if(!d.pairs.length)return;
-  const p=d.pairs[d.pairs.length-1];el('ownedSize').value=String(p.size);feel=p.feel;
-  document.querySelectorAll('#feel button').forEach(b=>b.classList.toggle('selected',Number(b.dataset.v)===p.feel));
-  el('wardrobeNote').textContent=`Welcome back: loaded your saved W${p.size}. Your wardrobe holds ${d.pairs.length} saved pair${d.pairs.length===1?'':'s'}.`}
- catch(e){}})();
-// Right to erasure: remove everything stored under this browser's ID, on the server and here.
-const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
-el('forget').onclick=async()=>{
- if(!confirm('Delete your saved pairs, fit reports and recommendations from our server? This cannot be undone.'))return;
- try{const r=await fetch('/api/shopper',{method:'DELETE',headers:shopperHeaders()});const d=await r.json();
-  if(!r.ok&&r.status!==404)throw Error(d.error||'Could not delete');
-  setShopper(null);showForget();saved=null;last=null;
-  const k=d.deleted;el('wardrobeNote').textContent=k?`Deleted ${plural(k.owned_pairs,'saved pair')}, ${plural(k.fit_reports,'fit report')} and ${plural(k.recommendations,'recommendation')}. Nothing linked to you is left on our server.`:'There was nothing stored for this browser. Nothing linked to you is on our server.'}
- catch(e){el('saveError').textContent='Could not delete your data: '+e.message;el('saveError').hidden=false}};
-el('back').onclick=()=>navigate(1);
-const pct=x=>Math.round(x*100)+'%';
-function drawChart(d,prior){
- const sizes=d.window, b=d.belief, top=String(d.size_num);
- el('ctitle').textContent=prior?'BELIEF BEFORE AND AFTER YOUR REPORT':'OUR BELIEF ABOUT YOUR TRUE SIZE';
- el('csub').textContent=prior?'Dashed outline: before. Solid: after. Posterior = likelihood × prior, normalised.':(d.decision==='abstain'?'Belief is spread out, so no size clears the 50% bar.':'Most of the belief sits on one size, above the 50% bar.');
- const max=1; let h='';
- sizes.forEach(s=>{const p=b[String(s)]||0,g=prior?(prior[String(s)]||0):null;
-  h+=`<div class="bar ${String(s)===top?'top':''}"><div class="val">${pct(p)}</div>${g!==null?`<div class="ghost" style="height:${g/max*100}%"></div>`:''}<div class="fill" style="height:0%" data-h="${p/max*100}"></div><div class="lab">W${s}</div></div>`});
- h+=`<div class="thresh" style="bottom:${50}%"><span>50% BAR</span></div>`;
- el('bars').innerHTML=h;
- el('legend').innerHTML=prior?'<span><i style="background:#f2f5f0"></i>After</span><span><i style="border:2px dashed #ffffffaa"></i>Before</span><span><i style="background:#e8c9a0"></i>Recommend only above 50%</span>':`<span><i style="background:${d.decision==='abstain'?'#e8c9a0':'#f2f5f0'}"></i>Most likely size</span><span><i style="background:#ffffff40"></i>Other sizes</span>`;
- requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('#bars .fill').forEach(f=>f.style.height=f.dataset.h+'%'),40));
+'use strict';
+
+// ---------- Small helpers ----------
+const $ = id => document.getElementById(id);
+const pct = p => Math.round(p * 100) + '%';
+const SIZES = [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34];
+const FEEL_WORDS = { '-2': 'a little tight', '0': 'just right', '2': 'a little loose' };
+const FIT_WORDS = { tight: 'too tight', right: 'just right', loose: 'too loose' };
+const COMPARE_WORDS = { same: 'Same cut', family: 'Close relative', different: 'Different cut, weaker guide' };
+
+// Short descriptions, written only from the facts in the catalogue's evidence column.
+const BLURBS = {
+  '501': 'The classic straight leg. Rigid, non stretch cotton denim with a button fly.',
+  '90s': 'A looser, slouchier straight leg with a mid rise.',
+  'curve': 'The 501 cut with more room through the seat and thigh, and a touch of stretch.',
+  'ribcage': 'A super high rise, cut straight and finished at the ankle.',
+  '724': 'A high rise with a slim, straight leg.',
+};
+// Real product photos can be added as img/<id>.jpg with a credit here; they then lead the gallery.
+const PHOTO_CREDITS = {};
+
+// ---------- What the page remembers while it is open ----------
+let catalogue = [];          // the five styles, from /api/catalogue
+let product = null;          // the style shown on the page
+let lastSearch = null;       // { query, topId } from the shop search, if the shopper used it
+let selectedSize = null;     // the size picked in the size grid
+let last = null;             // the most recent recommendation from the server
+let openedFrom = null;       // the button that opened the panel, to return focus to it
+let saved = null;            // the shopper's most recent saved pair, loaded from the server
+
+// ---------- The shopper ID, kept in this browser only ----------
+// Storage can be blocked (private windows), so every access is guarded.
+const ID_KEY = 'fittingRoomShopper';
+function getStored(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+function setStored(key, value) {
+  try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch (e) { /* ignore */ }
 }
-function renderResult(d){
- const ok=d.decision==='recommend';
- el('okBlock').hidden=!ok;el('noBlock').hidden=ok;el('abstainLink').hidden=ok;el('toReport').hidden=!ok;
- el('meter').className='meter'+(ok?'':' no');setTimeout(()=>el('meterFill').style.width=pct(d.confidence),60);
- el('resultSize').textContent=d.size;el('confText').textContent=pct(d.confidence)+' confident';
- el('confTextNo').textContent=`Most likely ${d.size}, but only ${pct(d.confidence)} likely`;
- el('ownedSummary').textContent='501 Original · W'+saved.size+' · '+LABEL[String(saved.feel)];
- el('newSummary').textContent=d.product+' · '+intention;
- el('plain').className='notice'+(ok?'':' no');
- el('plain').textContent=ok?`Your W${saved.size} 501s feel ${LABEL[String(saved.feel)]}. For ${d.product} with a ${intention} feel, ${d.size} is our starting point, and we are ${pct(d.confidence)} confident. Not a guarantee: tell us how they fit and we will learn.`:'Here is why:';
- const r=el('reasons');r.innerHTML='';r.hidden=ok;(d.abstain_reasons||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x;r.append(li)});
- el('techbody').innerHTML='';const p=document.createElement('p');
- p.textContent=`Retrieval: “${d.input.query}” matched ${d.product} (TF IDF cosine ${d.retrieval_score}; we distrust matches under 0.075). Chart rule: ${d.reference_waist_cm} cm reference, adjusted for fit report and feel, gives ${d.target_waist_cm} cm, nearest ${d.rule_size}. Belief: centred on ${d.rule_size}, width ${d.spread} size steps because this cut is “${d.similarity}” to your reference. Decision: ${ok?'recommend':'abstain'} (top size ${pct(d.confidence)} vs 50% bar).`;
- el('techbody').append(p);const w=document.createElement('p');w.textContent='Limitations: '+d.warnings.join(' ');el('techbody').append(w);
+function headers() {
+  const h = { 'Content-Type': 'application/json' };
+  const id = getStored(ID_KEY);
+  if (id) h['X-Shopper-Id'] = id;
+  return h;
 }
-el('find').onclick=async()=>{el('error').hidden=true;el('find').disabled=true;el('find').textContent='Finding your size…';
- try{const r=await fetch('/api/recommend',{method:'POST',headers:shopperHeaders(),body:JSON.stringify({owned_size:saved.size,feel:saved.feel,intent:intention,query:el('query').value})});
-  const d=await r.json();if(!r.ok)throw Error(d.error||'Unable to calculate');last=d;renderResult(d);navigate(3)}
- catch(e){el('error').textContent=e.message+(e.message.includes('fetch')?' Is the server running? Start START_WINDOWS.bat and retry.':'');el('error').hidden=false}
- finally{el('find').disabled=false;el('find').innerHTML='Find my size <span>→</span>'}};
-function setupReport(){const w=el('worn');w.innerHTML='';[24,25,26,27,28,29,30,31,32,33,34].forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent='W'+s;if(s===last.size_num)o.selected=true;w.append(o)});
- reportVal=null;document.querySelectorAll('#reportChips button').forEach(x=>x.classList.remove('selected'));el('updateOut').hidden=true;drawChart(last,null)}
-el('worn').onchange=()=>{if(reportVal)sendReport()};
-// Only the recommendation ID, the size worn and the fit are sent. The server applies them to its own stored belief.
-async function sendReport(){try{const r=await fetch('/api/report',{method:'POST',headers:shopperHeaders(),body:JSON.stringify({recommendation_id:last.recommendation_id,worn:Number(el('worn').value),report:reportVal})});
- const d=await r.json();if(!r.ok)throw Error(d.error);
- const ws=Array.from(new Set([...last.window,...d.window])).sort((a,b)=>a-b);drawChart({...d,window:ws},d.prior);
- el('updateOut').hidden=false;
- el('beforeText').textContent=`${last.size} · ${pct(last.confidence)}`;
- el('afterText').textContent=`${d.size} · ${pct(d.confidence)}${d.decision==='abstain'?' (below bar)':''}`;
- const word={tight:'too tight',right:'just right',loose:'too loose'}[d.report];
- el('updatePlain').textContent=`You said W${d.worn} was ${word}. Next time we start at ${d.size}, ${pct(d.confidence)} confident.${d.decision==='abstain'?' That is below our 50% bar, so we would show the size guide instead of guessing.':''} One report shifts the belief; it does not wipe out everything we knew.`;
- const sz=String(d.size_num);
- el('formula').innerHTML=`P(${d.size} | “${word}”) = P(“${word}” | ${d.size}) × P(${d.size}) ÷ P(“${word}”)<br>= ${d.likelihoods[sz]} × ${(d.prior[sz]).toFixed(3)} ÷ ${d.evidence.toFixed(3)} = <b>${d.belief[sz].toFixed(3)}</b>`;
- }catch(e){el('updatePlain').textContent='Could not update: '+e.message;el('updateOut').hidden=false}}
-el('toReport').onclick=()=>navigate(4);el('back3').onclick=()=>navigate(3);
-el('again').onclick=()=>navigate(2);el('edit').onclick=()=>navigate(1);
-el('restart').onclick=()=>{saved=null;last=null;navigate(1)};
-[1,2,3,4].forEach(i=>el('step'+i).onclick=()=>navigate(i));
-</script></body></html>
+async function api(path, body) {
+  const options = body === undefined ? { headers: headers() } : { method: 'POST', headers: headers(), body: JSON.stringify(body) };
+  const response = await fetch(path, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(data.error || 'Something went wrong. Try again.');
+    error.status = response.status;
+    throw error;
+  }
+  return data;
+}
+
+// ---------- Drawing the product page ----------
+const cleanName = item => item.name.replace(/[®™]/g, '');
+
+function figure(src, alt, wide) {
+  const f = document.createElement('figure');
+  if (wide) f.className = 'wide';
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = alt;
+  f.append(img);
+  return f;
+}
+
+function drawGallery() {
+  const g = $('gallery');
+  g.innerHTML = '';
+  const name = cleanName(product);
+  g.append(figure('img/' + product.id + '-flat.jpg', 'Illustration of ' + name + ' jeans laid flat'),
+           figure('img/' + product.id + '-fabric.jpg', 'Close up illustration of the back pocket and denim of ' + name));
+  // If a real photo exists, it goes first and the close up spreads across the row below.
+  const probe = new Image();
+  const forId = product.id;
+  probe.onload = () => {
+    if (product.id !== forId) return;
+    const photo = figure(probe.src, name + ' jeans');
+    const credit = PHOTO_CREDITS[forId];
+    if (credit) { const c = document.createElement('figcaption'); c.textContent = 'Photo: ' + credit; photo.append(c); }
+    g.prepend(photo);
+    g.lastChild.classList.add('wide');
+  };
+  probe.src = 'img/' + product.id + '.jpg';
+}
+
+function showProduct(id) {
+  product = catalogue.find(p => p.id === id) || catalogue[0];
+  selectedSize = null;
+  last = null;
+  $('productName').textContent = cleanName(product);
+  $('blurb').textContent = BLURBS[product.id] || product.fit;
+  $('factFit').textContent = product.fit;
+  $('factStretch').textContent = product.stretch;
+  $('factCompare').textContent = COMPARE_WORDS[product.similarity];
+  $('storyImg').src = 'img/' + product.id + '-fabric.jpg';
+  drawGallery();
+  drawSizes();
+  drawStyleRow();
+  $('workings').hidden = true;
+  $('reportCard').hidden = true;
+  $('addMsg').textContent = '';
+  document.title = 'Indigo Yard demo shop: ' + cleanName(product);
+  history.replaceState(null, '', '#' + product.id);
+}
+
+function drawSizes() {
+  const grid = $('sizes');
+  grid.innerHTML = '';
+  for (const size of SIZES) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'size';
+    b.textContent = 'W' + size;
+    b.setAttribute('aria-pressed', String(size === selectedSize));
+    // The stitched outline marks the size we recommend, when we are confident enough to recommend one.
+    const fits = last && last.decision === 'recommend' && last.size_num === size;
+    if (fits) {
+      b.classList.add('fits');
+      b.setAttribute('aria-label', 'W' + size + ', our pick for you');
+    }
+    b.onclick = () => { selectedSize = size; $('addMsg').textContent = ''; drawSizes(); };
+    grid.append(b);
+  }
+  const note = $('sizeNote');
+  note.className = 'size-note';
+  if (!last) {
+    note.textContent = '';
+  } else if (last.decision === 'recommend') {
+    note.classList.add('fits');
+    note.textContent = 'W' + last.size_num + ' is our pick for you, ' + pct(last.confidence) + ' likely to fit.';
+  } else {
+    note.classList.add('not-sure');
+    note.textContent = 'We are not sure enough to pick a size. ' + topTwo(last.belief) + ' are most likely.';
+  }
+}
+
+function drawStyleRow() {
+  const row = $('styleRow');
+  row.innerHTML = '';
+  for (const item of catalogue) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'style-card';
+    card.setAttribute('aria-current', String(item.id === product.id));
+    const thumb = document.createElement('div');
+    thumb.className = 'thumb';
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = 'img/' + item.id + '-flat.jpg';
+    thumb.append(img);
+    const name = document.createElement('span');
+    name.textContent = cleanName(item);
+    const fit = document.createElement('small');
+    fit.textContent = item.fit;
+    card.append(thumb, name, fit);
+    card.onclick = () => { lastSearch = null; showProduct(item.id); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    row.append(card);
+  }
+}
+
+function topTwo(belief) {
+  const ranked = Object.entries(belief).sort((a, b) => b[1] - a[1]);
+  return 'W' + ranked[0][0] + ' or W' + ranked[1][0];
+}
+
+// ---------- Shop search: the TF IDF matcher on the server ranks the styles ----------
+$('searchForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const box = $('searchResults');
+  const query = $('searchInput').value.trim();
+  if (!query) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = '';
+  try {
+    const found = await api('/api/search', { query });
+    const intro = document.createElement('p');
+    intro.textContent = found.matched ? 'Best matches for your words' : 'Nothing matches those words closely. All styles, best first:';
+    box.append(intro);
+    for (const r of found.results) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      const name = document.createElement('span');
+      name.textContent = r.name.replace(/[®™]/g, '');
+      const score = document.createElement('small');
+      score.textContent = 'match ' + r.score.toFixed(2);
+      b.append(name, score);
+      b.onclick = () => {
+        // Only reuse the shopper's words for the size if they picked the top match, so the matcher agrees with the page.
+        lastSearch = r.id === found.results[0].id && found.matched ? { query, topId: r.id } : null;
+        box.hidden = true;
+        showProduct(r.id);
+      };
+      box.append(b);
+    }
+  } catch (e) {
+    const p = document.createElement('p');
+    p.textContent = e.message;
+    box.append(p);
+  }
+});
+document.addEventListener('click', e => { if (!$('searchForm').contains(e.target)) $('searchResults').hidden = true; });
+
+// ---------- Buying (a demo, so nothing happens) ----------
+$('addButton').onclick = () => {
+  $('addMsg').textContent = selectedSize
+    ? 'W' + selectedSize + ' chosen. This is a demo shop, so nothing goes into a bag.'
+    : 'Choose a waist size first.';
+};
+
+// ---------- The panel ----------
+function openPanel(screen, trigger) {
+  openedFrom = trigger;
+  for (const s of ['askScreen', 'answerScreen', 'reportScreen']) $(s).hidden = s !== screen;
+  $('panel').hidden = false;
+  $('backdrop').hidden = false;
+  document.body.style.overflow = 'hidden';
+  const first = $(screen).querySelector('h2');
+  first.setAttribute('tabindex', '-1');
+  first.focus();
+}
+function closePanel() {
+  $('panel').hidden = true;
+  $('backdrop').hidden = true;
+  document.body.style.overflow = '';
+  if (openedFrom) openedFrom.focus();
+}
+$('closePanel').onclick = closePanel;
+$('backdrop').onclick = closePanel;
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('panel').hidden) closePanel();
+  // Keep Tab inside the panel while it is open.
+  if (e.key === 'Tab' && !$('panel').hidden) {
+    const items = [...$('panel').querySelectorAll('button, select, input, summary, a[href]')].filter(el => el.offsetParent !== null);
+    const first = items[0], lastItem = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastItem.focus(); }
+    else if (!e.shiftKey && document.activeElement === lastItem) { e.preventDefault(); first.focus(); }
+  }
+});
+
+function fillSizeSelect(select, chosen) {
+  select.innerHTML = '';
+  for (const s of SIZES) {
+    const o = document.createElement('option');
+    o.value = s;
+    o.textContent = 'W' + s;
+    o.selected = s === chosen;
+    select.append(o);
+  }
+}
+
+function showAskScreen(trigger) {
+  // Returning shoppers skip the questions: the pair comes from the server, not from browser storage.
+  const pair = saved;
+  $('savedPair').hidden = !pair;
+  $('pairFields').hidden = !!pair;
+  $('rememberRow').hidden = !!pair;
+  if (pair) {
+    $('savedPair').innerHTML = '';
+    const text = document.createElement('span');
+    text.textContent = 'Using your saved pair: 501 Original, W' + pair.size + ', ' + FEEL_WORDS[pair.feel] + '. ';
+    const change = document.createElement('button');
+    change.type = 'button';
+    change.className = 'link-button';
+    change.textContent = 'Use a different pair';
+    change.onclick = () => { $('savedPair').hidden = true; $('pairFields').hidden = false; $('rememberRow').hidden = false; $('remember').checked = true; };
+    $('savedPair').append(text, change);
+  }
+  fillSizeSelect($('ownedSize'), pair ? pair.size : 28);
+  $('askError').hidden = true;
+  // Remembering is opt in, so the box starts unticked whenever there is no saved pair.
+  if (!pair) $('remember').checked = false;
+  $('yourData').hidden = !getStored(ID_KEY);
+  $('dataNote').textContent = '';
+  openPanel('askScreen', trigger);
+}
+$('findButton').onclick = e => showAskScreen(e.currentTarget);
+$('changeAnswers').onclick = () => showAskScreen(openedFrom);
+
+$('askScreen').addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = $('askSubmit');
+  button.disabled = true;
+  button.textContent = 'Working out your size';
+  $('askError').hidden = true;
+  try {
+    const usingSaved = !$('savedPair').hidden;
+    const pair = usingSaved
+      ? saved
+      : { size: Number($('ownedSize').value), feel: Number(document.querySelector('input[name=feel]:checked').value) };
+    if (!usingSaved && $('remember').checked) await savePair(pair);
+    const intent = document.querySelector('input[name=intent]:checked').value;
+    // The matcher gets the shopper's own words if they searched, otherwise this product's description.
+    const query = lastSearch && lastSearch.topId === product.id ? lastSearch.query : product.desc;
+    last = await api('/api/recommend', { owned_size: pair.size, feel: pair.feel, intent, query });
+    last.pair = pair;
+    last.intent = intent;
+    showAnswer();
+  } catch (e) {
+    $('askError').textContent = e.message;
+    $('askError').hidden = false;
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Find my size';
+  }
+});
+
+async function savePair(pair) {
+  const body = { product_id: '501', size: pair.size, feel: pair.feel };
+  let result;
+  try {
+    result = await api('/api/wardrobe', body);
+  } catch (e) {
+    if (e.status !== 404) throw e;
+    setStored(ID_KEY, null);            // the saved ID no longer exists on the server, so start a new one
+    result = await api('/api/wardrobe', body);
+  }
+  setStored(ID_KEY, result.shopper_id);
+  const newest = result.pairs[result.pairs.length - 1];
+  saved = { size: newest.size, feel: newest.feel };
+}
+
+function showAnswer() {
+  const ok = last.decision === 'recommend';
+  const name = $('productName').textContent;
+  const body = $('answerBody');
+  body.innerHTML = '';
+  if (ok) {
+    $('answerTitle').textContent = 'Your size in ' + name;
+    body.innerHTML = '<div class="answer"><p class="size-big stitched"></p><p class="chance"><strong></strong> likely to fit</p><p class="basis"></p></div>';
+    body.querySelector('.size-big').textContent = last.size;
+    body.querySelector('.chance strong').textContent = pct(last.confidence);
+    body.querySelector('.basis').textContent = 'We only pick a size when one size is more likely than all the others put together.';
+    $('selectSize').textContent = 'Select ' + last.size;
+    $('selectSize').hidden = false;
+  } else {
+    $('answerTitle').textContent = 'We are not sure enough to pick one';
+    const box = document.createElement('div');
+    box.className = 'unsure';
+    const p = document.createElement('p');
+    p.textContent = topTwo(last.belief) + ' are most likely, but no size is above 50%, so we will not guess.';
+    box.append(p);
+    if (last.abstain_reasons.length) {
+      const ul = document.createElement('ul');
+      for (const reason of last.abstain_reasons) { const li = document.createElement('li'); li.textContent = reason; ul.append(li); }
+      box.append(ul);
+    }
+    const tip = document.createElement('p');
+    tip.textContent = 'Check the size chart, or try a style closer to the jeans you own.';
+    box.append(tip);
+    body.append(box);
+    $('selectSize').hidden = true;
+  }
+  drawSizes();
+  drawWorkings(last, null);
+  $('reportCard').hidden = !ok;
+  openPanel('answerScreen', openedFrom);
+}
+
+$('selectSize').onclick = () => {
+  selectedSize = last.size_num;
+  drawSizes();
+  closePanel();
+  $('sizes').querySelector('[aria-pressed="true"]').focus();
+};
+$('seeWorkings').onclick = () => { closePanel(); $('workings').scrollIntoView({ behavior: 'smooth' }); $('workingsHeading').setAttribute('tabindex', '-1'); $('workingsHeading').focus({ preventScroll: true }); };
+
+// ---------- How we worked this out ----------
+function drawWorkings(d, prior) {
+  $('workings').hidden = false;
+  const centre = SIZES.indexOf(d.size_num);
+  const shown = SIZES.slice(Math.max(0, centre - 2), centre + 3);
+  const plot = $('plot');
+  plot.innerHTML = '';
+  for (const s of shown) {
+    const p = d.belief[String(s)] || 0;
+    const g = prior ? (prior[String(s)] || 0) : null;
+    const bar = document.createElement('div');
+    bar.className = 'bar' + (s === d.size_num ? ' top' : '');
+    const fill = document.createElement('div');
+    fill.className = 'fill';
+    fill.style.height = (p * 100) + '%';
+    bar.append(fill);
+    if (g !== null) {
+      const ghost = document.createElement('div');
+      ghost.className = 'ghost';
+      ghost.style.height = (g * 100) + '%';
+      bar.append(ghost);
+    }
+    // The value sits above whichever is taller, the bar or its outline, so labels never overlap.
+    const val = document.createElement('div');
+    val.className = 'val';
+    val.style.bottom = 'calc(' + (Math.max(p, g || 0) * 100) + '% + 4px)';
+    val.textContent = pct(p);
+    const lab = document.createElement('div');
+    lab.className = 'lab';
+    lab.textContent = 'W' + s;
+    bar.append(val, lab);
+    plot.append(bar);
+  }
+  const line = document.createElement('div');
+  line.className = 'bar-line';
+  line.style.bottom = '50%';
+  line.innerHTML = '<span>50%</span>';
+  plot.append(line);
+  plot.setAttribute('aria-label', 'Chance of each waist size: ' + shown.map(s => 'W' + s + ' ' + pct(d.belief[String(s)] || 0)).join(', '));
+
+  $('chartCaption').textContent = prior
+    ? 'Our estimate before your report (outline) and after it (filled).'
+    : 'How likely each waist size is to fit you. We pick a size only when its bar crosses the stitched 50% line.';
+  $('chartLegend').innerHTML = prior
+    ? '<span><i style="background:#2e4a7a"></i>After your report</span><span><i style="border:2px dashed #4f5d73"></i>Before</span>'
+    : '<span><i style="background:#2e4a7a"></i>Most likely size</span><span><i style="background:#d3dbe6"></i>Other sizes</span>';
+
+  const steps = $('steps');
+  steps.innerHTML = '';
+  const pair = last.pair;
+  const items = [
+    'We matched ' + (lastSearch && lastSearch.topId === product.id ? 'your search "' + lastSearch.query + '"' : 'this page') + ' to ' + d.product.replace(/[®™]/g, '') + ' (match score ' + d.retrieval_score + '), a style we hold fit data for.',
+    'Your W' + pair.size + ' 501s feel ' + FEEL_WORDS[pair.feel] + ' and you want a ' + last.intent + ' fit, so the published size chart gives W' + d.rule_size.slice(1) + ' as the starting point.',
+    'We spread our estimate across nearby sizes. It is wider when the cut differs from your 501s, because your pair is then a weaker guide.',
+    d.decision === 'recommend'
+      ? 'W' + d.size_num + ' holds ' + pct(d.confidence) + ', above the 50% line, so we recommend it.'
+      : 'The top size holds only ' + pct(d.confidence) + ', below the 50% line, so we do not guess.'
+  ];
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; steps.append(li); }
+
+  const limits = $('limits');
+  limits.innerHTML = '';
+  const notes = d.warnings.concat(['How shoppers describe fit was learned from 8,774 real purchase pairs (ModCloth). On shoppers the model never saw, the stated chance was on average within 3 points of how often it was right.']);
+  for (const t of notes) { const li = document.createElement('li'); li.textContent = t; limits.append(li); }
+}
+
+// ---------- Fit report after delivery ----------
+$('openReport').onclick = e => {
+  fillSizeSelect($('wornSize'), selectedSize || last.size_num);
+  $('reportError').hidden = true;
+  $('reportResult').hidden = true;
+  openPanel('reportScreen', e.currentTarget);
+};
+
+$('reportScreen').addEventListener('submit', async event => {
+  event.preventDefault();
+  $('reportError').hidden = true;
+  try {
+    // Only the recommendation ID, the size worn and the fit go to the server. It applies them to its own stored estimate.
+    const d = await api('/api/report', {
+      recommendation_id: last.recommendation_id,
+      worn: Number($('wornSize').value),
+      report: document.querySelector('input[name=fit]:checked').value,
+    });
+    const out = $('reportResult');
+    out.hidden = false;
+    out.innerHTML = '<div class="compare"><div><small>Before your report</small><b id="beforeText"></b></div><div><small>After your report</small><b id="afterText"></b></div></div><p id="afterPlain"></p><details><summary>Show the maths</summary><p class="maths" id="maths"></p></details>';
+    $('beforeText').textContent = last.size + ', ' + pct(last.confidence);
+    $('afterText').textContent = d.size + ', ' + pct(d.confidence);
+    $('afterPlain').textContent = 'You said W' + d.worn + ' was ' + FIT_WORDS[d.report] + '. '
+      + (d.decision === 'recommend' ? 'Next time we would start at ' + d.size + '.' : 'That leaves no size above 50%, so next time we would show the size chart instead of guessing.')
+      + ' One report shifts the estimate; it does not wipe out what we knew.'
+      + (d.stored ? ' Saved with your pair.' : '');
+    const s = String(d.size_num), word = FIT_WORDS[d.report];
+    $('maths').innerHTML = '';
+    $('maths').append(
+      'P(' + d.size + ' given "' + word + '") = P("' + word + '" given ' + d.size + ') × P(' + d.size + ') ÷ P("' + word + '")',
+      document.createElement('br'),
+      '= ' + d.likelihoods[s] + ' × ' + d.prior[s].toFixed(3) + ' ÷ ' + d.evidence.toFixed(3) + ' = ' + d.belief[s].toFixed(3));
+    drawWorkings({ ...d, product: last.product, retrieval_score: last.retrieval_score, rule_size: last.rule_size, warnings: last.warnings }, d.prior);
+  } catch (e) {
+    $('reportError').textContent = e.message;
+    $('reportError').hidden = false;
+  }
+});
+
+// ---------- Delete my data (right to erasure) ----------
+const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+$('forget').onclick = async () => {
+  if (!confirm('Delete your saved pairs, fit reports and recommendations from our server? This cannot be undone.')) return;
+  try {
+    const response = await fetch('/api/shopper', { method: 'DELETE', headers: headers() });
+    const d = await response.json().catch(() => ({}));
+    if (!response.ok && response.status !== 404) throw new Error(d.error || 'Could not delete your data.');
+    setStored(ID_KEY, null);
+    saved = null;
+    // The current recommendation was deleted too, so the page must stop offering to report on it.
+    last = null;
+    drawSizes();
+    $('reportCard').hidden = true;
+    $('workings').hidden = true;
+    showAskScreen(openedFrom);
+    const k = d.deleted;
+    $('dataNote').textContent = k
+      ? 'Deleted ' + plural(k.owned_pairs, 'saved pair') + ', ' + plural(k.fit_reports, 'fit report') + ' and '
+        + plural(k.recommendations, 'recommendation') + '. Nothing linked to you is left on our server.'
+      : 'There was nothing stored for this device. Nothing linked to you is on our server.';
+  } catch (e) {
+    $('askError').textContent = e.message;
+    $('askError').hidden = false;
+  }
+};
+
+// ---------- Your saved pair ----------
+$('wardrobeLink').onclick = e => {
+  showAskScreen(e.currentTarget);
+  if (!saved) $('remember').checked = true;
+};
+
+// ---------- Start ----------
+// The address ends in the product ID (#501, #90s ...), so links and the back button can change product.
+window.addEventListener('hashchange', () => {
+  const id = location.hash.slice(1);
+  if (product && id !== product.id && catalogue.some(p => p.id === id)) { lastSearch = null; showProduct(id); }
+});
+(async () => {
+  try {
+    const data = await api('/api/catalogue');
+    catalogue = data.items;
+    $('chartLink').href = data.chart;
+    showProduct(location.hash.slice(1) || '501');
+  } catch (e) {
+    $('productName').textContent = 'The shop could not load. Is the server running? Start it with python server.py and reload.';
+  }
+  // Load the saved pair for a returning shopper. If the server no longer knows the ID, forget it quietly.
+  if (getStored(ID_KEY)) {
+    try {
+      const w = await api('/api/wardrobe');
+      const newest = w.pairs[w.pairs.length - 1];
+      if (newest) saved = { size: newest.size, feel: newest.feel };
+    } catch (e) {
+      if (e.status === 404 || e.status === 400) setStored(ID_KEY, null);
+    }
+  }
+})();
+</script>
+</body>
+</html>

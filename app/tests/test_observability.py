@@ -6,6 +6,7 @@ shopper journey full of identifying values, capture every log line and check tha
 import contextlib
 import io
 import json
+import re
 import sqlite3
 import tempfile
 import threading
@@ -29,6 +30,14 @@ class RouteNames(unittest.TestCase):
     def test_known_routes_are_kept(self):
         self.assertEqual(route_name('/api/recommend'), '/api/recommend')
         self.assertEqual(route_name('/'), '/')
+
+    def test_every_api_route_in_the_server_has_a_name(self):
+        # A route missing from KNOWN_ROUTES is logged as /api/other, which hides it in the logs.
+        # Read every '/api/...' address written in server.py, so a new route cannot be forgotten.
+        source = (Path(observability.__file__).parent / 'server.py').read_text(encoding='utf-8')
+        routes = set(re.findall(r"'(/api/[a-z]+)'", source))
+        self.assertIn('/api/search', routes)
+        self.assertEqual(routes - observability.KNOWN_ROUTES, set())
 
     def test_query_string_and_fragment_are_dropped(self):
         self.assertEqual(route_name('/api/wardrobe?email=jane@example.com'), '/api/wardrobe')
