@@ -139,6 +139,13 @@ def window(belief, centre, n=2):
     return SIZES[max(0, i - n): i + n + 1]
 
 
+def percent_down(p):
+    """A probability as a whole percent, rounded down, so 49.9% shows as 49% and never as the 50% bar.
+
+    The tiny addition stops floating point error turning, for example, 0.29 into 28."""
+    return math.floor(p * 100 + 1e-9)
+
+
 def pct(belief):
     return {str(s): round(p, 4) for s, p in belief.items()}
 
@@ -179,7 +186,7 @@ def recommend(owned_size, feel, intent, query):
     if intent == 'oversized':
         reasons.append('Sizing up is an unreliable way to get an oversized look; a purpose cut loose style is safer.')
     if not confident and not reasons:
-        reasons.append(f'The top size holds only {round(confidence * 100)}% of our belief, below our 50% bar.')
+        reasons.append(f'The top size holds only {percent_down(confidence)}% of our belief, below our 50% bar.')
 
     caution = ['Published waist values describe bodies, not finished jeans.',
                'Fit report probabilities are learned from another retailer (ModCloth); confidence is calibrated there, not yet on this catalogue.']

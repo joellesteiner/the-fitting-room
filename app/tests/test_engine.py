@@ -2,7 +2,7 @@ import unittest
 import json
 import tempfile
 
-from recommendation_engine import recommend, report, rank, update_belief, prior_belief, load_sensor, SENSOR, WAIST, CATALOG, SIZES
+from recommendation_engine import recommend, report, rank, update_belief, prior_belief, load_sensor, percent_down, SENSOR, WAIST, CATALOG, SIZES
 
 # The 001 hand set sensor, used only to check the Bayes arithmetic against a hand calculation.
 ASSUMED = {-2: {'tight': 0.03, 'right': 0.07, 'loose': 0.90}, -1: {'tight': 0.05, 'right': 0.15, 'loose': 0.80},
@@ -79,6 +79,18 @@ class Engine(unittest.TestCase):
     def test_bad_report_rejected(self):
         with self.assertRaises(ValueError): update_belief(prior_belief(29, 0.7, 0), 29, 'massive')
 
+
+
+class Percent(unittest.TestCase):
+    def test_rounds_down_so_the_bar_is_never_shown_when_below_it(self):
+        self.assertEqual(percent_down(0.4988), 49)
+        self.assertEqual(percent_down(0.4999999), 49)
+        self.assertEqual(percent_down(0.5), 50)
+
+    def test_floating_point_does_not_lose_a_point(self):
+        # 0.29 * 100 is 28.999999999999996 in floating point; a plain floor would print 28.
+        self.assertEqual(percent_down(0.29), 29)
+        self.assertEqual(percent_down(0.57), 57)
 
 if __name__ == '__main__':
     unittest.main()

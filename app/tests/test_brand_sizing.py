@@ -93,6 +93,25 @@ class Translate(unittest.TestCase):
         self.assertFalse(r['outside_chart'])
         self.assertIn('between two', r['abstain_reasons'][0])
 
+    def test_unsure_message_never_shows_the_bar_itself(self):
+        # Found in review of #23: 49.88% was printed as "only 50%, below our 50% bar".
+        r = translate(LEVIS, 'W26', -2, 'ASOS Design Petite')
+        self.assertEqual(r['decision'], 'abstain')
+        self.assertAlmostEqual(r['confidence'], 0.4988, places=4)
+        self.assertIn('only 49%', r['abstain_reasons'][0])
+        for brand in CHARTS:
+            for row in CHARTS[brand]['sizes']:
+                for feel in (-2, 0, 2):
+                    for to_brand in CHARTS:
+                        reasons = ' '.join(translate(brand, row['size'], feel, to_brand)['abstain_reasons'])
+                        self.assertNotIn('only 50%', reasons, (brand, row['size'], feel, to_brand))
+        for feel in (-2, 0, 2):
+            cells = [c.strip() for line in brand_sizing.example_table(feel=feel).splitlines()[2:]
+                     for c in line.split('|')]
+            for cell in cells:
+                if cell.startswith('not sure'):
+                    self.assertFalse(cell.endswith('50%)'), cell)
+
     def test_general_charts_carry_a_warning(self):
         warnings = ' '.join(translate(LEVIS, 'W28', 0, 'Mango')['warnings'])
         self.assertIn('Mango publishes a general chart', warnings)

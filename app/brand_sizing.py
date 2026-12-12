@@ -16,7 +16,7 @@ import csv
 import math
 from pathlib import Path
 
-from recommendation_engine import ABSTAIN_BELOW, FEEL_LABEL
+from recommendation_engine import ABSTAIN_BELOW, FEEL_LABEL, percent_down
 
 CHARTS_FILE = Path(__file__).parent / 'model' / 'brand_size_charts.csv'
 
@@ -93,7 +93,7 @@ def translate(from_brand, from_size, feel, to_brand):
                        f'so none of its sizes is a close match.')
     elif confidence < ABSTAIN_BELOW:
         reasons.append(f'Your {from_brand} {from_size} sits between two {to_brand} sizes: the closest holds '
-                       f'only {round(confidence * 100)}% of our belief, below our 50% bar.')
+                       f'only {percent_down(confidence)}% of our belief, below our 50% bar.')
     confident = not reasons
     outside = belief[NONE_FITS] > confidence
 
@@ -134,7 +134,8 @@ def example_table(from_brand="Levi's", feel=0):
             elif r['outside_chart']:
                 cells.append('outside chart')
             else:
-                cells.append(f"not sure ({r['size']}?, {pct}%)")
+                # Rounded down, so a cell under the bar never reads 50%.
+                cells.append(f"not sure ({r['size']}?, {percent_down(r['confidence'])}%)")
         lines.append(f"| {row['size']} | " + ' | '.join(cells) + ' |')
     return '\n'.join(lines)
 
