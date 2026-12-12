@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 # Every route the app serves on purpose. Any other path is logged as one of the two catch all names.
 KNOWN_ROUTES = {'/', '/index.html', '/api/health', '/api/catalogue', '/api/wardrobe', '/api/recommend',
                 '/api/report', '/api/shopper', '/api/metrics',
-                '/api/brands', '/api/translate'}
+                '/api/brands', '/api/translate', '/api/search'}
 
 # The only fields a log line may have. A test checks every line against this set.
 LOG_FIELDS = ('time', 'method', 'route', 'status', 'duration_ms', 'outcome')
