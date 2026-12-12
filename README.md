@@ -30,6 +30,43 @@ Backtested on 2,213 ModCloth shoppers the model never saw (five fold cross valid
 
 Full analysis: [research/backtest/backtest.ipynb](research/backtest/backtest.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/joellesteiner/the-fitting-room/blob/main/research/backtest/backtest.ipynb)
 
+## Sizes across brands
+
+Tell the app a size you own in one brand and how it fits, and it suggests a size in another brand: `POST /api/translate` with `from_brand`, `from_size`, `feel` and `to_brand`; `GET /api/brands` lists what is available. It uses each brand's published waist and hip per size, so nobody is asked for measurements, and it says "not sure" when a size falls between two of the other brand's sizes or outside its range.
+
+Charts are stored in `app/model/brand_size_charts.csv` with the source page and date for every row: Levi's, ASOS Design (Petite, Tall, Curve), Next and Mango. Zara, H&M and Primark are not included yet because their charts could not be read from their own websites. Examples: [evidence/poc/20261130_cross_brand_examples.md](evidence/poc/20261130_cross_brand_examples.md). Decision: [ADR 0006](docs/adr/0006-translate-sizes-across-brands-with-size-charts.md).
+
+## Logs and metrics
+
+The server writes one JSON line per request to standard output, for example:
+
+```
+{"time": "2026-11-30T21:05:35Z", "method": "POST", "route": "/api/recommend", "status": 200, "duration_ms": 3.3, "outcome": "abstain"}
+```
+
+Those six fields are the only ones written. There is no IP address, shopper or recommendation ID, query string, search text, request body or browser name, front end files such as fonts and images are logged as `static`, and any path the app does not serve is logged as `other`. To keep the logs, redirect them: `python server.py > requests.log`.
+
+`GET /api/metrics` returns counts since the server started: requests per route, responses by status class, recommendations, abstentions, fit reports by kind, the abstention rate and the slowest response per route. See [ADR 0005](docs/adr/0005-logs-and-metrics-without-personal-data.md).
+
+## Security checks
+
+Every push and pull request, and every Monday, the `security` workflow runs:
+
+* **bandit** over the app, research and tools code. Any finding fails the build.
+* **pip-audit** on every requirements file, at the newest versions pip would install and at the oldest versions the ranges allow.
+* Tests that fail if a requirements file is added without being scanned.
+
+Dependabot proposes monthly upgrades for the Python packages and the GitHub Actions. To run the same scans locally from the repository root:
+
+```
+pip install -r requirements-security.txt
+bandit -r app research tools -x app/tests,research/backtest/tests,tools/tests
+pip-audit -r app/requirements.txt
+python -m unittest discover -s tools/tests
+```
+
+See [ADR 0007](docs/adr/0007-security-scanning-in-ci.md).
+
 ## Repository layout
 
 | Path | Contents |
@@ -40,6 +77,7 @@ Full analysis: [research/backtest/backtest.ipynb](research/backtest/backtest.ipy
 | `research/backtest/` | Learned model and backtest: code, tests, notebook, results and charts |
 | `research/modcloth/` | 001 fit classifier experiment on the ModCloth dataset |
 | `docs/adr/` | Architecture decision records |
+| `tools/` | Helper for the dependency audit, with tests for the security scanning setup |
 | `evidence/` | Screenshots and records supporting the report |
 
 ## Running the prototype

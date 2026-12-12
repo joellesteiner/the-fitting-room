@@ -2,10 +2,15 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from contextlib import closing
 from pathlib import Path
 import json
+import logging
 import os
 import re
 import sqlite3
+import sys
+import time
 
+import brand_sizing
+import observability
 import storage
 from recommendation_engine import recommend, report, rank, CATALOG, CHART, WAIST, RETRIEVAL_MIN
 
@@ -28,6 +33,8 @@ SEARCH_FIELDS = {'query'}
 # The belief is deliberately not a report field: the server applies the report to its own stored copy,
 # so the browser cannot choose the probabilities.
 REPORT_FIELDS = {'recommendation_id', 'worn', 'report'}
+# A cross brand question carries only two brand names, a size label and how that size fits.
+TRANSLATE_FIELDS = {'from_brand', 'from_size', 'feel', 'to_brand'}
 
 
 class UnknownShopper(Exception):
@@ -45,9 +52,35 @@ def is_whole_number(value):
 
 class Handler(SimpleHTTPRequestHandler):
     db_path = storage.DEFAULT_DB
+    # One set of counters for the whole server, shared by every request thread.
+    metrics = observability.Metrics()
 
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=str(PUBLIC), **kw)
+
+    def handle_one_request(self):
+        # Start the clock and clear the outcome before each request; log_request reads both.
+        self.started = time.perf_counter()
+        self.outcome = None
+        super().handle_one_request()
+
+    def log_request(self, code='-', size='-'):
+        # Called by send_response for every reply, including errors. Replaces the default access log,
+        # which writes the client IP address and the full path, query string included.
+        try:
+            status = int(code)
+        except (TypeError, ValueError):
+            return
+        duration_ms = (time.perf_counter() - self.started) * 1000
+        # A malformed request line can fail before the method and path are known.
+        method, path = getattr(self, 'command', None), getattr(self, 'path', '')
+        observability.logger.info(observability.log_line(method, path, status, duration_ms, self.outcome))
+        self.metrics.record(path, status, duration_ms, self.outcome)
+
+    def log_message(self, format, *args):
+        # The default writes free text with the client IP address to stderr. Every reply is already
+        # logged by log_request above without personal data, so these extra messages are dropped.
+        pass
 
     def list_directory(self, path):
         # Never show a folder listing; a missing page is just a 404.
@@ -56,6 +89,10 @@ class Handler(SimpleHTTPRequestHandler):
 
     def reply(self, status, obj):
         raw = json.dumps(obj).encode()
+        if status != 200:
+            # A failed request counts as an error in the metrics, never as a recommendation or report,
+            # even if the action set an outcome before it failed.
+            self.outcome = None
         self.send_response(status)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Content-Length', str(len(raw)))
@@ -108,6 +145,10 @@ class Handler(SimpleHTTPRequestHandler):
             return self.reply(200, {'items': CATALOG, 'chart': CHART})
         if self.path == '/api/wardrobe':
             return self.handle_api(self.get_wardrobe)
+        if self.path == '/api/metrics':
+            return self.reply(200, self.metrics.snapshot())
+        if self.path == '/api/brands':
+            return self.reply(200, {'brands': brand_sizing.brand_list()})
         return super().do_GET()
 
     def do_DELETE(self):
@@ -116,6 +157,8 @@ class Handler(SimpleHTTPRequestHandler):
         return self.handle_api(self.delete_shopper)
 
     def do_POST(self):
+        if self.path == '/api/translate':
+            return self.handle_api(self.post_translate)
         actions = {'/api/recommend': self.post_recommend, '/api/report': self.post_report,
                    '/api/wardrobe': self.post_wardrobe, '/api/search': self.post_search}
         if self.path not in actions:
@@ -150,6 +193,7 @@ class Handler(SimpleHTTPRequestHandler):
             storage.purge_old_recommendations(conn)
             result['recommendation_id'] = storage.save_recommendation(conn, shopper, result['product_id'],
                                                                       result['belief'])
+        self.outcome = result['decision']          # 'recommend' or 'abstain', counted in the metrics
         return result
 
     def post_report(self):
@@ -175,6 +219,7 @@ class Handler(SimpleHTTPRequestHandler):
                 storage.add_fit_report(conn, shopper, found['product_id'], worn, report_value, recommendation_id)
                 result['stored'] = True
         result['recommendation_id'] = recommendation_id
+        self.outcome = 'report_' + report_value
         return result
 
     def post_wardrobe(self):
@@ -194,6 +239,7 @@ class Handler(SimpleHTTPRequestHandler):
             elif not storage.shopper_exists(conn, shopper):
                 raise UnknownShopper()
             storage.add_owned_pair(conn, shopper, product_id, size, feel)
+            self.outcome = 'wardrobe_saved'
             return {'shopper_id': shopper, 'pairs': storage.list_wardrobe(conn, shopper)}
 
     def get_wardrobe(self):
@@ -211,10 +257,21 @@ class Handler(SimpleHTTPRequestHandler):
             removed = storage.delete_shopper(conn, shopper)
         if removed['shoppers'] == 0:
             raise UnknownShopper()
+        self.outcome = 'shopper_deleted'           # counted, so erasure requests show in the metrics
         return {'deleted': removed}
+
+    def post_translate(self):
+        """Cross brand size: nothing is stored, the answer is worked out from the published charts."""
+        data = self.read_json(TRANSLATE_FIELDS)
+        result = brand_sizing.translate(data.get('from_brand'), data.get('from_size'), data.get('feel'),
+                                        data.get('to_brand'))
+        self.outcome = 'brand_' + result['decision']    # brand_recommend or brand_abstain
+        return result
 
 
 if __name__ == '__main__':
+    # Request logs go to standard output as one JSON object per line; the message is the whole line.
+    logging.basicConfig(level=logging.INFO, format='%(message)s', stream=sys.stdout)
     Handler.db_path = Path(os.environ.get('FITTING_ROOM_DB', storage.DEFAULT_DB))
     print('The Fitting Room: http://127.0.0.1:8799', flush=True)
     print(f'Database: {Handler.db_path}', flush=True)
