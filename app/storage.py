@@ -191,11 +191,15 @@ def delete_shopper(conn, shopper_id):
     Returns how many rows were removed from each table, so the caller can prove it worked.
     The counts and the delete run in one transaction, so a row added in between cannot be missed.
     """
-    tables = ('owned_pairs', 'fit_reports', 'recommendations')
+    # One fixed query per table, written out in full, so no SQL text is ever built at run time.
+    count_queries = {
+        'owned_pairs': 'SELECT COUNT(*) FROM owned_pairs WHERE shopper_id = ?',
+        'fit_reports': 'SELECT COUNT(*) FROM fit_reports WHERE shopper_id = ?',
+        'recommendations': 'SELECT COUNT(*) FROM recommendations WHERE shopper_id = ?',
+    }
     with conn:
-        # The table names come from the fixed tuple above, never from the request, so the f string is safe.
-        counts = {t: conn.execute(f'SELECT COUNT(*) FROM {t} WHERE shopper_id = ?', (shopper_id,)).fetchone()[0]
-                  for t in tables}
+        counts = {table: conn.execute(query, (shopper_id,)).fetchone()[0]
+                  for table, query in count_queries.items()}
         cur = conn.execute('DELETE FROM shoppers WHERE id = ?', (shopper_id,))
     if cur.rowcount == 0:
         return {'shoppers': 0, 'owned_pairs': 0, 'fit_reports': 0, 'recommendations': 0}
