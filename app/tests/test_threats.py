@@ -1,24 +1,26 @@
 """Attack tests for the threat model (issue #6, docs/security/threat_model.md).
 
 Each test runs one attack from the threat register against the real server and checks that it fails.
-The threat ID (T1 to T15) in each test name links it to its row in docs/security/risk_register.csv.
+The threat ID (T7 to T13) in each test name links it to its row in docs/security/risk_register.csv.
 Some attacks need a malformed request that urllib refuses to send, so those use a raw socket.
 """
+import contextlib
 import hashlib
+import io
 import json
 import re
 import socket
+import struct
 import tempfile
 import threading
 import time
 import unittest
 import urllib.error
 import urllib.request
-from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
 
-from server import Handler, PUBLIC, SECURITY_HEADERS
+from server import Handler, PUBLIC, SECURITY_HEADERS, Server
 
 SENSOR_FILE = Path(__file__).resolve().parent.parent / 'model' / 'sensor_learned.json'
 RIGID = 'classic straight leg rigid non stretch jeans'
@@ -30,7 +32,7 @@ class Threats(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         Handler.db_path = Path(cls.tmp.name) / 'test.db'
-        cls.httpd = ThreadingHTTPServer(('127.0.0.1', 0), Handler)   # port 0 means any free port
+        cls.httpd = Server(('127.0.0.1', 0), Handler)   # port 0 means any free port
         cls.port = cls.httpd.server_address[1]
         cls.base = f'http://127.0.0.1:{cls.port}'
         threading.Thread(target=cls.httpd.serve_forever, daemon=True).start()
@@ -78,10 +80,15 @@ class Threats(unittest.TestCase):
 
     # ---- T10 Denial of service: a body bigger than the limit ----
 
+    # The refusal tests send the headers but no body. A server that refuses a request closes the connection
+    # without reading the body, and closing with unread bytes makes the operating system reset the
+    # connection, which can throw away the reply before the test reads it. The refusal must happen before
+    # any body is read, so the body is not needed to prove it. The full 20 MB attack is recorded in
+    # evidence/security/20261214_threat_model_attacks.md.
+
     def test_t10_negative_content_length_cannot_skip_the_size_limit(self):
-        # Before the fix this returned 200: '-1' made the server read the whole 50 kB body.
-        body = b'{"query": "slim"}' + b' ' * 50000
-        reply, _ = self.raw(self.search_request(b'-1', body))
+        # Before the fix '-1' made the server read until the client stopped, whatever the size limit said.
+        reply, _ = self.raw(self.search_request(b'-1', b''))
         self.assertTrue(reply.startswith(b'HTTP/1.0 400'), reply[:60])
         self.assertIn(b'Invalid Content-Length', reply)
 
@@ -90,12 +97,11 @@ class Threats(unittest.TestCase):
         # parser anyway, so only the sign, other notations and a non ASCII digit (superscript two) are tried.
         for value in (b'+20', b'-0', b'1e3', b'0x10', b'\xc2\xb2'):
             with self.subTest(value=value):
-                reply, _ = self.raw(self.search_request(value, b'{"query": "slim"}'))
+                reply, _ = self.raw(self.search_request(value, b''))
                 self.assertTrue(reply.startswith(b'HTTP/1.0 400'), reply[:60])
 
     def test_t10_body_over_the_limit_is_refused_before_it_is_read(self):
-        body = b'{"query": "slim"}' + b' ' * 20000
-        reply, _ = self.raw(self.search_request(str(len(body)).encode(), body))
+        reply, _ = self.raw(self.search_request(b'20017', b''))
         self.assertTrue(reply.startswith(b'HTTP/1.0 400'), reply[:60])
         self.assertIn(b'Request too large', reply)
 
@@ -167,9 +173,9 @@ class Threats(unittest.TestCase):
         self.assertIsNone(re.search(r'<link[^>]*\bhref\s*=\s*["\']?(https?:)?//', page))
         self.assertIsNone(re.search(r'@import|url\(\s*["\']?(https?:)?//', page))
 
-    # ---- T6 Cross site request forgery ----
+    # ---- T7 Cross site request forgery ----
 
-    def test_t6_another_site_cannot_get_permission_to_send_the_shopper_header(self):
+    def test_t7_another_site_cannot_get_permission_to_send_the_shopper_header(self):
         # A browser asks first (a preflight) before another site may send X-Shopper-Id or DELETE.
         # The server does not answer OPTIONS, so the browser never sends the real request.
         status, headers, _ = self.call('OPTIONS', '/api/shopper', headers={
@@ -197,6 +203,28 @@ class Threats(unittest.TestCase):
         self.assertEqual(after['belief'], first['belief'])
         self.assertEqual(after['size_num'], first['size_num'])
         self.assertEqual(hashlib.sha256(SENSOR_FILE.read_bytes()).hexdigest(), sensor_before)
+
+    # ---- T13 Logs: a dropped connection must not write the client's address ----
+
+    def test_t13_reset_connections_leave_no_address_or_traceback_in_the_output(self):
+        # Send a request, then reset the connection at once (SO_LINGER 0) so the server's read or reply
+        # fails. Before the fix, the standard library printed the client's IP address and a traceback.
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr), self.assertLogs('fitting_room.requests', 'INFO') as logs:
+            for _ in range(20):
+                s = socket.create_connection(('127.0.0.1', self.port))
+                s.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack('ii', 1, 0))
+                s.sendall(b'GET /index.html HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n')
+                s.close()
+            self.call('GET', '/api/health')    # at least one ordinary line, and time for the threads to finish
+            time.sleep(0.5)
+        everything = stderr.getvalue() + '\n'.join(r.getMessage() for r in logs.records)
+        self.assertNotIn('127.0.0.1', everything)
+        self.assertNotIn('Traceback', everything)
+        for record in logs.records:
+            line = json.loads(record.getMessage())      # every line is still one JSON object
+            if 'event' in line:
+                self.assertEqual(set(line), {'time', 'event', 'error'})
 
 
 if __name__ == '__main__':
