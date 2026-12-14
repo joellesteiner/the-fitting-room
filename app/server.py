@@ -35,6 +35,27 @@ SEARCH_FIELDS = {'query'}
 REPORT_FIELDS = {'recommendation_id', 'worn', 'report'}
 # A cross brand question carries only two brand names, a size label and how that size fits.
 TRANSLATE_FIELDS = {'from_brand', 'from_size', 'feel', 'to_brand'}
+# The largest request body the API reads. Every real request is a few hundred bytes.
+MAX_BODY_BYTES = 10000
+# Sent with every reply, page or API (threat model T8 and T9, docs/security/threat_model.md):
+# nosniff stops a browser guessing a different file type, DENY stops another site showing the
+# shop inside a frame to trick a click on Delete my data, and no-referrer keeps page addresses
+# out of requests to other sites.
+SECURITY_HEADERS = {
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+}
+
+
+class Server(ThreadingHTTPServer):
+    """The standard threaded server with one change: a failed connection is logged without its address."""
+
+    def handle_error(self, request, client_address):
+        # The default prints "Exception occurred during processing of request from ('IP', port)" and a full
+        # traceback to stderr. A client that resets its connection triggers it, so anyone could write IP
+        # addresses into the server output, which ADR 0005 promises never happens (threat model T16).
+        observability.logger.warning(observability.error_line(sys.exc_info()[1]))
 
 
 class UnknownShopper(Exception):
@@ -54,9 +75,23 @@ class Handler(SimpleHTTPRequestHandler):
     db_path = storage.DEFAULT_DB
     # One set of counters for the whole server, shared by every request thread.
     metrics = observability.Metrics()
+    # Threat model T11: without a time limit, a client that opens a connection and never finishes
+    # its request holds a server thread for ever. With it, a socket that stays silent for this many
+    # seconds is closed. The standard library applies it in StreamRequestHandler.setup.
+    timeout = 10
 
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=str(PUBLIC), **kw)
+
+    def version_string(self):
+        # The default Server header names the Python version, which tells an attacker which known
+        # flaws to try (threat model T8). The product name is enough.
+        return 'TheFittingRoom'
+
+    def end_headers(self):
+        for name, value in SECURITY_HEADERS.items():
+            self.send_header(name, value)
+        super().end_headers()
 
     def handle_one_request(self):
         # Start the clock and clear the outcome before each request; log_request reads both.
@@ -95,6 +130,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.outcome = None
         self.send_response(status)
         self.send_header('Content-Type', 'application/json')
+        # API replies can hold a shopper's wardrobe, so a shared computer's browser must not keep a copy.
+        self.send_header('Cache-Control', 'no-store')
         self.send_header('Content-Length', str(len(raw)))
         self.end_headers()
         self.wfile.write(raw)
@@ -126,10 +163,21 @@ class Handler(SimpleHTTPRequestHandler):
 
     def read_json(self, allowed):
         """Read the JSON body and refuse it if it has any field outside the allowed set."""
-        n = int(self.headers.get('Content-Length', '0'))
-        if n > 10000:
+        # Threat model T10: int() accepts '-1', and reading -1 bytes means "read until the client stops",
+        # which skipped the size limit entirely (a 20 MB body was read on 14 Dec). So the header must be
+        # plain digits, and the limit is checked before anything is read.
+        length = self.headers.get('Content-Length', '0')
+        if not (length.isascii() and length.isdigit()):
+            raise ValueError('Invalid Content-Length')
+        n = int(length)
+        if n > MAX_BODY_BYTES:
             raise ValueError('Request too large')
-        data = json.loads(self.rfile.read(n))
+        try:
+            body = self.rfile.read(n)
+        except TimeoutError:
+            # The client promised n bytes and stopped sending (threat model T11).
+            raise ValueError('Request body did not arrive in time')
+        data = json.loads(body)
         if not isinstance(data, dict):
             raise ValueError('Request body must be a JSON object')
         # Refuse rather than ignore, so a client that sends extra data finds out straight away.
@@ -275,4 +323,4 @@ if __name__ == '__main__':
     Handler.db_path = Path(os.environ.get('FITTING_ROOM_DB', storage.DEFAULT_DB))
     print('The Fitting Room: http://127.0.0.1:8799', flush=True)
     print(f'Database: {Handler.db_path}', flush=True)
-    ThreadingHTTPServer(('127.0.0.1', 8799), Handler).serve_forever()
+    Server(('127.0.0.1', 8799), Handler).serve_forever()

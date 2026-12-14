@@ -66,6 +66,13 @@ class LogLines(unittest.TestCase):
         record = json.loads(log_line('BREW', '/', 501, 1.0))
         self.assertEqual(record['method'], 'other')
 
+    def test_error_line_keeps_only_the_type_of_error(self):
+        # A connection error's message can name the client address; only its type is written.
+        record = json.loads(observability.error_line(ConnectionResetError("peer ('203.0.113.9', 5000) reset")))
+        self.assertEqual(set(record), {'time', 'event', 'error'})
+        self.assertEqual(record['error'], 'ConnectionResetError')
+        self.assertNotIn('203.0.113.9', json.dumps(record))
+
 
 class Counters(unittest.TestCase):
     def test_snapshot_counts_and_abstention_rate(self):
