@@ -48,6 +48,16 @@ SECURITY_HEADERS = {
 }
 
 
+class Server(ThreadingHTTPServer):
+    """The standard threaded server with one change: a failed connection is logged without its address."""
+
+    def handle_error(self, request, client_address):
+        # The default prints "Exception occurred during processing of request from ('IP', port)" and a full
+        # traceback to stderr. A client that resets its connection triggers it, so anyone could write IP
+        # addresses into the server output, which ADR 0005 promises never happens (threat model T13).
+        observability.logger.warning(observability.error_line(sys.exc_info()[1]))
+
+
 class UnknownShopper(Exception):
     pass
 
@@ -313,4 +323,4 @@ if __name__ == '__main__':
     Handler.db_path = Path(os.environ.get('FITTING_ROOM_DB', storage.DEFAULT_DB))
     print('The Fitting Room: http://127.0.0.1:8799', flush=True)
     print(f'Database: {Handler.db_path}', flush=True)
-    ThreadingHTTPServer(('127.0.0.1', 8799), Handler).serve_forever()
+    Server(('127.0.0.1', 8799), Handler).serve_forever()
