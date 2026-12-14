@@ -54,7 +54,7 @@ class Server(ThreadingHTTPServer):
     def handle_error(self, request, client_address):
         # The default prints "Exception occurred during processing of request from ('IP', port)" and a full
         # traceback to stderr. A client that resets its connection triggers it, so anyone could write IP
-        # addresses into the server output, which ADR 0005 promises never happens (threat model T13).
+        # addresses into the server output, which ADR 0005 promises never happens (threat model T16).
         observability.logger.warning(observability.error_line(sys.exc_info()[1]))
 
 

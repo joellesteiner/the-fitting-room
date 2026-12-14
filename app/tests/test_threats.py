@@ -1,7 +1,7 @@
 """Attack tests for the threat model (issue #6, docs/security/threat_model.md).
 
 Each test runs one attack from the threat register against the real server and checks that it fails.
-The threat ID (T7 to T13) in each test name links it to its row in docs/security/risk_register.csv.
+The threat ID at the start of each test name links it to its row in docs/security/risk_register.csv.
 Some attacks need a malformed request that urllib refuses to send, so those use a raw socket.
 """
 import contextlib
@@ -204,9 +204,9 @@ class Threats(unittest.TestCase):
         self.assertEqual(after['size_num'], first['size_num'])
         self.assertEqual(hashlib.sha256(SENSOR_FILE.read_bytes()).hexdigest(), sensor_before)
 
-    # ---- T13 Logs: a dropped connection must not write the client's address ----
+    # ---- T16 Logs: a dropped connection must not write the client's address ----
 
-    def test_t13_reset_connections_leave_no_address_or_traceback_in_the_output(self):
+    def test_t16_reset_connections_leave_no_address_or_traceback_in_the_output(self):
         # Send a request, then reset the connection at once (SO_LINGER 0) so the server's read or reply
         # fails. Before the fix, the standard library printed the client's IP address and a traceback.
         stderr = io.StringIO()
