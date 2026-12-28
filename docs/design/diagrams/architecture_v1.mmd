@@ -1,0 +1,23 @@
+%% Architecture v1: the 001 prototype as imported on 18 Nov 2026 (commit 88331c2)
+flowchart LR
+  subgraph Browser["Browser: four step form (app/index.html)"]
+    UI["Steps 1 to 4: wardrobe, next pair, your size, after delivery"]
+    HELD["Belief held in the page"]
+  end
+  subgraph Server["server.py: Python standard library HTTP server"]
+    FILES["File handler serves the whole app folder"]
+    API["/api/recommend and /api/report"]
+  end
+  subgraph AI["recommendation_engine.py"]
+    TFIDF["TF IDF retrieval: words to a Levi's product"]
+    CHART["Levi's chart rule: owned size to a starting size"]
+    BAYES["Bayesian belief with an assumed sensor"]
+  end
+  LOG[("Default access log: IP address and full path")]
+
+  UI -- "owned size, feel, intent, words" --> API
+  API --> TFIDF --> CHART --> BAYES
+  BAYES -- "belief and size" --> HELD
+  HELD -- "belief as sent by the browser, worn size, fit" --> API
+  FILES -. "any file, including source code" .-> UI
+  API -.-> LOG

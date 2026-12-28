@@ -1,0 +1,34 @@
+%% Data model v2: the SQLite tables in app/storage.py
+erDiagram
+  shoppers ||--o{ owned_pairs : "saves, opt in"
+  shoppers |o--o{ recommendations : "receives, or none if not saved"
+  shoppers ||--o{ fit_reports : makes
+  recommendations |o--o| fit_reports : "reported on once"
+  shoppers {
+    TEXT id PK "random 128 bit ID"
+    TEXT created_on "date only"
+  }
+  owned_pairs {
+    INTEGER id PK
+    TEXT shopper_id FK
+    TEXT product_id
+    INTEGER size "24 to 34"
+    INTEGER feel "minus 2, 0 or 2"
+    TEXT created_on
+  }
+  recommendations {
+    TEXT id PK "random 128 bit ID"
+    TEXT shopper_id FK "nullable"
+    TEXT product_id
+    TEXT belief "JSON probabilities"
+    TEXT created_on "purged after 30 days"
+  }
+  fit_reports {
+    INTEGER id PK
+    TEXT shopper_id FK
+    TEXT product_id
+    INTEGER worn_size "24 to 34"
+    TEXT report "tight, right or loose"
+    TEXT created_on
+    TEXT recommendation_id FK "unique, set null on purge"
+  }

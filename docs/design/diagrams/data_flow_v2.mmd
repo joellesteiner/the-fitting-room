@@ -1,0 +1,35 @@
+%% Data flow v2: main on 13 Dec 2026, with trust boundaries
+flowchart LR
+  Shopper(["Shopper"])
+  subgraph TB1["Trust boundary: the browser, untrusted"]
+    Page["Shop page"]
+  end
+  subgraph TB2["Trust boundary: the server"]
+    P1["1 Validate request: allowed fields, ID format, size limit"]
+    P2["2 Recommend size"]
+    P3["3 Update belief from fit report"]
+    P4["4 Save pair, opt in"]
+    P5["5 Delete my data"]
+    P6["6 Log and count"]
+  end
+  subgraph Stores["Server storage"]
+    D2[("D2 recommendations: product and belief, 30 days")]
+    D3[("D3 fit_reports: one per recommendation")]
+    D1[("D1 shoppers and owned_pairs")]
+    D4[("D4 request log: six fields, no IDs, no IP address")]
+  end
+
+  Shopper -- "pair owned, fit, style words" --> Page
+  Page -- "every request, shopper ID only if saved" --> P1
+  P1 --> P2
+  P1 --> P3
+  P1 --> P4
+  P1 --> P5
+  P1 --> P6
+  P2 -- "belief" --> D2
+  D2 -- "stored prior" --> P3
+  P3 -- "saved shoppers only" --> D3
+  P4 --> D1
+  P5 -- "cascade delete, bytes overwritten" --> D1
+  P6 --> D4
+  P2 -- "size or not sure, confidence, recommendation ID" --> Page
