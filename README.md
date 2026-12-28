@@ -81,8 +81,9 @@ See [ADR 0007](docs/adr/0007-security-scanning-in-ci.md).
 | `research/backtest/` | Learned model and backtest: code, tests, notebook, results and charts |
 | `research/modcloth/` | 001 fit classifier experiment on the ModCloth dataset |
 | `docs/adr/` | Architecture decision records |
+| `docs/design/` | Requirements, user stories, architecture and data flow diagrams for version 1 (001) and version 2, and the design change log |
 | `docs/security/` | Threat model, risk register and DPIA screening |
-| `tools/` | Helper for the dependency audit and the risk matrix builder, with tests for the security scanning setup and the threat register |
+| `tools/` | Helper for the dependency audit and the risk matrix builder, with tests for the security scanning setup, the design documents and the threat register |
 | `evidence/` | Screenshots and records supporting the report |
 
 ## Running the prototype

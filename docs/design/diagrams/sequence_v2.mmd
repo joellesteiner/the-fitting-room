@@ -1,0 +1,24 @@
+%% Sequence v2: recommend, then report fit after delivery
+sequenceDiagram
+  actor S as Shopper
+  participant P as Shop page
+  participant A as server.py
+  participant E as recommendation_engine.py
+  participant D as SQLite
+  S->>P: Pair owned, how it fits, style wanted
+  P->>A: POST /api/recommend
+  A->>A: Refuse any field outside the allowed list
+  A->>E: recommend(owned size, feel, intent, query)
+  E->>E: TF IDF match, chart rule, prior belief
+  E-->>A: Size, confidence, belief
+  A->>D: Save belief against a new recommendation ID
+  A-->>P: Size or not sure, confidence, recommendation ID
+  Note over P: The belief shown is a copy, the server keeps its own
+  S->>P: After delivery: worn size and fit
+  P->>A: POST /api/report with recommendation ID, worn, report
+  A->>D: Read the stored prior for that ID and owner
+  A->>E: Bayes update with the learned sensor
+  opt Shopper saved their pair
+    A->>D: Upsert one fit report for that recommendation
+  end
+  A-->>P: Updated belief, posterior not saved over the prior

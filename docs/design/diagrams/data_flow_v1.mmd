@@ -1,0 +1,19 @@
+%% Data flow v1: the 001 prototype
+flowchart LR
+  Shopper(["Shopper"])
+  subgraph TB1["Browser"]
+    Page["Four step form"]
+  end
+  subgraph TB2["Server"]
+    P1["1 Recommend size"]
+    P2["2 Update belief from fit report"]
+  end
+  D1[("Terminal access log: IP address, full path")]
+
+  Shopper -- "pair owned, fit, style words" --> Page
+  Page -- "owned size, feel, intent, query" --> P1
+  P1 -- "belief and size" --> Page
+  Page -- "belief, which the browser can change; worn size; fit" --> P2
+  P2 -- "updated belief" --> Page
+  P1 -.-> D1
+  P2 -.-> D1

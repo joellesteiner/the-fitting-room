@@ -1,0 +1,36 @@
+%% Architecture v2: main on 13 Dec 2026
+flowchart LR
+  subgraph Browser["Browser: Indigo Yard demo shop page (app/static)"]
+    PAGE["Product page, size picker and Find my size panel"]
+  end
+  subgraph Server["server.py: Python standard library HTTP server"]
+    STATIC["Serves app/static only"]
+    VAL["Checks: allowed field lists, shopper ID format, request size"]
+    ROUTES["/api routes"]
+    OBS["observability.py: six field JSON log and metrics"]
+  end
+  subgraph AI["AI layers"]
+    TFIDF["recommendation_engine.py: TF IDF retrieval"]
+    CHART["Chart rule: owned size to a starting size"]
+    BAYES["Bayesian belief with the learned sensor, abstains below 50%"]
+    XB["brand_sizing.py: size in another brand from published charts"]
+  end
+  subgraph Stored["Stored on the server"]
+    DB[("SQLite: shoppers, owned_pairs, recommendations, fit_reports")]
+    SENSOR[("model/sensor_learned.json")]
+    CHARTS[("model/brand_size_charts.csv")]
+  end
+  subgraph Offline["Offline research: research/backtest"]
+    MOD[("ModCloth data, never committed")]
+    LEARN["Learn the sensor and backtest by shopper, five folds"]
+  end
+
+  PAGE -- "JSON over HTTP, shopper ID in the X-Shopper-Id header" --> VAL --> ROUTES
+  STATIC --> PAGE
+  ROUTES --> TFIDF --> CHART --> BAYES
+  ROUTES --> XB
+  BAYES --> SENSOR
+  XB --> CHARTS
+  ROUTES -- "parameterised queries" --> DB
+  ROUTES --> OBS
+  MOD --> LEARN --> SENSOR
