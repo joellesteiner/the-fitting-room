@@ -1,0 +1,2 @@
+id,requirements,package,review_by,adr,reason
+CVE-2026-137940,research/backtest/requirements.txt,pillow,2027-01-31,docs/adr/0008-accept-a-known-vulnerability-only-with-a-reason-and-a-review-date.md,No fixed Pillow release exists. The flaw is in ImageMath divide and modulo on crafted 32 bit images; nothing here calls ImageMath and the research charts are drawn from our own results. Pillow is not used by the app.
