@@ -67,6 +67,8 @@ python -m unittest discover -s tools/tests
 
 See [ADR 0007](docs/adr/0007-security-scanning-in-ci.md).
 
+When an advisory has no fixed release and cannot be reached from our code, it can be accepted for one requirements file in `.github/audit_exceptions.csv`, with a reason and a review date after which the build fails again. See [ADR 0008](docs/adr/0008-accept-a-known-vulnerability-only-with-a-reason-and-a-review-date.md).
+
 ## Repository layout
 
 | Path | Contents |
