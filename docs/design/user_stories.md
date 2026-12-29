@@ -34,9 +34,10 @@ Version 2, 13 December 2026. Each story names the requirements it needs ([requir
 * Needs FR8, NFR6.
 
 **US7. My size in another brand.** As a shopper who knows my Levi's size, I want to know which size to buy at Mango or Next, so that I can shop at a brand I have not tried.
-* For a known brand and size, the server returns a size and confidence, "not sure", or "outside this brand's chart".
+* My size in another brand asks for a brand, a size and how it fits, and returns a size and confidence, "not sure", or "outside this brand's chart".
 * Only brands with their own published chart are offered.
-* Needs FR9. Server side met; not yet on the shop page.
+* The chart figures and their sources are shown, and nothing is stored.
+* Needs FR9.
 
 **US8. Usable by everyone.** As a shopper using a keyboard or a phone, I want every part of the size tool to work for me, so that I am not shut out.
 * Every control can be reached and used with the keyboard; Escape closes the panel.

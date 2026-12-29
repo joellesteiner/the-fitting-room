@@ -77,6 +77,7 @@ h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 4.4vw
 
 .find { display: flex; width: 100%; justify-content: space-between; align-items: center; margin: 22px 0 10px; padding: 16px 18px; background: #fff; border: 1px solid var(--ink); font-weight: 500; }
 .find:hover { background: var(--surface); }
+.brand-find { margin-top: 0; }
 .find small { color: var(--grey); font-weight: 400; }
 .add { display: block; width: 100%; padding: 17px; background: var(--ink); color: #fff; border: 0; font-weight: 500; letter-spacing: .02em; }
 .add:hover { background: #1d2c47; }
@@ -131,6 +132,13 @@ h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 4.4vw
 details { margin-top: 18px; }
 summary { cursor: pointer; font-weight: 500; }
 .maths { font-family: var(--display); font-size: 17px; background: var(--surface); padding: 14px; overflow-x: auto; }
+
+/* My size in another brand */
+.answer .size-big.brand-size { font-size: 56px; }
+.brand-why { margin: 24px 0 0; font-size: 14px; color: var(--grey); }
+.brand-why h3 { margin: 0 0 8px; font-size: 14px; color: var(--ink); }
+.brand-why ul { margin: 0 0 12px; padding-left: 18px; }
+.brand-why li { margin-bottom: 6px; }
 
 /* Find my size panel */
 .backdrop { position: fixed; inset: 0; background: rgba(14, 26, 47, .4); z-index: 10; }
@@ -225,7 +233,7 @@ legend, .label { display: block; font-weight: 500; margin-bottom: 10px; font-siz
 
 <main>
   <section class="product" aria-labelledby="productName">
-    <div class="gallery" id="gallery"></div>
+    <div class="gallery" id="gallery" role="group" aria-label="Product pictures" tabindex="0"></div>
 
     <div class="details">
       <div class="details-inner">
@@ -241,6 +249,7 @@ legend, .label { display: block; font-weight: 500; margin-bottom: 10px; font-siz
         <p class="size-note" id="sizeNote" aria-live="polite"></p>
 
         <button class="find" id="findButton" type="button"><span>Find my size</span><small>from jeans you own</small></button>
+        <button class="find brand-find" id="brandButton" type="button"><span>My size in another brand</span><small>from a size you know</small></button>
         <button class="add" id="addButton" type="button">Add to bag</button>
         <p class="inline-msg" id="addMsg" aria-live="polite"></p>
 
@@ -347,6 +356,40 @@ legend, .label { display: block; font-weight: 500; margin-bottom: 10px; font-siz
     <button class="primary" id="selectSize" type="button"></button>
     <button class="secondary" id="seeWorkings" type="button">How we worked this out</button>
     <button class="secondary" id="changeAnswers" type="button">Change my answers</button>
+  </div>
+
+  <!-- My size in another brand. Uses the brands' published charts; nothing is stored. -->
+  <form id="brandScreen" hidden>
+    <h2>My size in another brand</h2>
+    <p class="lead">Tell us a size that you know in one brand. We compare the brands' published size charts. Nothing is saved.</p>
+    <div class="field">
+      <label class="label" for="fromBrand">Brand you know</label>
+      <select id="fromBrand"></select>
+    </div>
+    <div class="field">
+      <label class="label" for="fromSize">Your size there</label>
+      <select id="fromSize"></select>
+    </div>
+    <fieldset>
+      <legend>How does that size feel?</legend>
+      <div class="choices">
+        <label><input type="radio" name="brandFeel" value="-2"><span>A little tight</span></label>
+        <label><input type="radio" name="brandFeel" value="0" checked><span>Just right</span></label>
+        <label><input type="radio" name="brandFeel" value="2"><span>A little loose</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label class="label" for="toBrand">Brand you want to buy</label>
+      <select id="toBrand"></select>
+    </div>
+    <button class="primary" id="brandSubmit" type="submit">Find my size there</button>
+    <p class="error" id="brandError" role="alert" hidden></p>
+  </form>
+
+  <div id="brandAnswerScreen" hidden>
+    <h2 id="brandAnswerTitle"></h2>
+    <div id="brandAnswerBody" aria-live="polite"></div>
+    <button class="secondary" id="brandAgain" type="button">Change my answers</button>
   </div>
 
   <!-- Screen 3: fit report after delivery -->
@@ -587,7 +630,7 @@ $('addButton').onclick = () => {
 // ---------- The panel ----------
 function openPanel(screen, trigger) {
   openedFrom = trigger;
-  for (const s of ['askScreen', 'answerScreen', 'reportScreen']) $(s).hidden = s !== screen;
+  for (const s of ['askScreen', 'answerScreen', 'brandScreen', 'brandAnswerScreen', 'reportScreen']) $(s).hidden = s !== screen;
   $('panel').hidden = false;
   $('backdrop').hidden = false;
   document.body.style.overflow = 'hidden';
@@ -740,6 +783,114 @@ $('selectSize').onclick = () => {
   $('sizes').querySelector('[aria-pressed="true"]').focus();
 };
 $('seeWorkings').onclick = () => { closePanel(); $('workings').scrollIntoView({ behavior: 'smooth' }); $('workingsHeading').setAttribute('tabindex', '-1'); $('workingsHeading').focus({ preventScroll: true }); };
+
+// ---------- My size in another brand ----------
+let brands = [];             // every brand with a published chart, from /api/brands
+
+function fillSelect(select, values, chosen) {
+  select.innerHTML = '';
+  for (const v of values) {
+    const o = document.createElement('option');
+    o.value = o.textContent = v;
+    o.selected = v === chosen;
+    select.append(o);
+  }
+}
+function fillBrandSizes() {
+  const from = brands.find(b => b.brand === $('fromBrand').value);
+  // Start in the middle of the chart, or on W28 for Levi's, which is the size used across the shop.
+  const middle = from.sizes[Math.floor(from.sizes.length / 2)];
+  fillSelect($('fromSize'), from.sizes, from.sizes.includes('W28') ? 'W28' : middle);
+  // Translating a brand into itself makes no sense, so it is left out of the second list.
+  const others = brands.filter(b => b !== from).map(b => b.brand);
+  fillSelect($('toBrand'), others, others.includes($('toBrand').value) ? $('toBrand').value : (others.includes('Mango') ? 'Mango' : others[0]));
+}
+$('fromBrand').onchange = fillBrandSizes;
+
+$('brandButton').onclick = async e => {
+  const trigger = e.currentTarget;
+  $('brandError').hidden = true;
+  openPanel('brandScreen', trigger);
+  if (brands.length) return;           // already loaded, so the last answers are kept
+  $('brandSubmit').disabled = true;
+  try {
+    brands = (await api('/api/brands')).brands;
+    fillSelect($('fromBrand'), brands.map(b => b.brand), brands[0].brand);
+    fillBrandSizes();
+    $('brandSubmit').disabled = false;
+  } catch (err) {
+    $('brandError').textContent = 'The size charts could not load. Close this and try again.';
+    $('brandError').hidden = false;
+  }
+};
+$('brandAgain').onclick = () => openPanel('brandScreen', openedFrom);
+
+$('brandScreen').addEventListener('submit', async event => {
+  event.preventDefault();
+  $('brandSubmit').disabled = true;
+  $('brandError').hidden = true;
+  try {
+    showBrandAnswer(await api('/api/translate', {
+      from_brand: $('fromBrand').value, from_size: $('fromSize').value,
+      feel: Number(document.querySelector('input[name=brandFeel]:checked').value), to_brand: $('toBrand').value,
+    }));
+  } catch (e) {
+    $('brandError').textContent = e.message;
+    $('brandError').hidden = false;
+  } finally {
+    $('brandSubmit').disabled = false;
+  }
+});
+
+// Everything from the server goes in as text, never as HTML.
+function line(tag, text, className) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+function showBrandAnswer(d) {
+  const body = $('brandAnswerBody');
+  body.innerHTML = '';
+  if (d.decision === 'recommend') {
+    $('brandAnswerTitle').textContent = 'Your size at ' + d.match.brand;
+    const box = line('div', '', 'answer');
+    const chance = line('p', ' likely, going by the size charts', 'chance');
+    chance.prepend(line('strong', pct(d.confidence)));
+    box.append(line('p', d.size, 'size-big stitched brand-size'), chance);
+    body.append(box);
+  } else {
+    $('brandAnswerTitle').textContent = d.outside_chart
+      ? 'Outside the ' + d.match.brand + ' size chart' : 'We are not sure enough to pick one';
+    const box = line('div', '', 'unsure');
+    for (const reason of d.abstain_reasons) box.append(line('p', reason));
+    if (!d.outside_chart) {
+      const two = Object.entries(d.belief).filter(([size]) => size !== 'none of these sizes')
+        .sort((a, b) => b[1] - a[1]).slice(0, 2).map(([size]) => size);
+      box.append(line('p', 'The two closest are ' + two.join(' and ') + '. If you can, try both on in a shop.'));
+    }
+    body.append(box);
+  }
+  const why = line('div', '', 'brand-why');
+  why.append(line('h3', 'What the charts say'));
+  const list = document.createElement('ul');
+  list.append(
+    line('li', d.from.brand + ' ' + d.from.size + ': waist ' + d.from.chart_waist_cm + ' cm, hip ' + d.from.chart_hip_cm + ' cm. You said it feels ' + FEEL_WORDS[d.from.feel] + '.'),
+    line('li', d.match.brand + ' ' + d.match.size + ', the closest size: waist ' + d.match.chart_waist_cm + ' cm, hip ' + d.match.chart_hip_cm + ' cm.'));
+  for (const warning of d.warnings) list.append(line('li', warning));
+  const sources = line('p', 'Charts: ');
+  Object.entries(d.sources).forEach(([brand, url], i) => {
+    const a = line('a', brand);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    if (i) sources.append(', ');
+    sources.append(a);
+  });
+  why.append(list, sources);
+  body.append(why);
+  openPanel('brandAnswerScreen', openedFrom);
+}
 
 // ---------- How we worked this out ----------
 function drawWorkings(d, prior) {

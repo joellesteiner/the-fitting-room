@@ -15,7 +15,14 @@ Version 1 is the 001 prototype as imported on 18 November 2026 (commit `88331c2`
 | 9 | 12 Dec | Assurance | No automated security checks | bandit and pip-audit on every push and weekly; Dependabot; workflows read only | Tests prove the defences we designed, not the ones we forgot; the oldest allowed scikit-learn version had a published vulnerability | PR #25; [ADR 0007](../adr/0007-security-scanning-in-ci.md); `evidence/security/20261203_security_scanning.md` |
 | 10 | 12 Dec | Honesty of wording | A confidence of 49.88% could be shown as "only 50%, below our 50% bar" | Confidence below the bar is rounded down | Found while reviewing PR #23 | PR #26 |
 | 11 | 12 Dec | Interface | A standalone four step form | The tool sits on a demo shop product page next to the size picker, with search, a saved pair and Delete my data | Real size tools live where the shopper picks a size; the form did not look like anything a shopper would use. The first redesign was rejected as too plain | PR #31; `evidence/design/20261124_before_redesign_*.png` and `20261130_after_redesign_*.png` |
+| 12 | 29 Dec | Assurance | Any published advisory failed the build, with no way to accept one that cannot be fixed | One advisory can be accepted for one requirements file, with a reason, an ADR and a review date after which the build fails again | A Pillow advisory with no fixed release turned every build red on 28 Dec; matplotlib installs Pillow for the research charts and nothing calls the affected code | PR #35; [ADR 0008](../adr/0008-accept-a-known-vulnerability-only-with-a-reason-and-a-review-date.md); `evidence/security/20261229_pillow_audit_exception.md` |
+| 13 | Open | Interface | Cross brand sizing worked on the server only | My size in another brand on the shop page, with the chart figures and sources; the picture gallery can be reached by keyboard on a phone | Product direction set on 30 Nov; the browser check found the gallery fault | Issue #36; `evidence/poc/20261229_cross_brand_shop_page.md` |
 
 ## Changes from 001 feedback
 
-The 001 feedback has not been received yet. When it arrives, each point gets a row here: the feedback, the change made, and the pull request (issue #8).
+Received 15 December 2026.
+
+| Feedback | Change | Where |
+| --- | --- | --- |
+| Part of the value is only realised if bracketing shoppers change their behaviour | The assumption is named in the report, and the bracketing rate (orders with two or more sizes of one style) becomes the first pilot measure | Report sections 4 and 8.3 |
+| Include full technical detail and evidence of the implementation, for example code | Code and live output in the report body; decisions, tests and evidence in the appendices and this repository | Report sections 6 and 7; `docs/adr`, `evidence` |
