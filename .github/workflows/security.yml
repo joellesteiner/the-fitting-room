@@ -49,13 +49,20 @@ jobs:
           cache-dependency-path: requirements-security.txt
       - name: Install the scanners
         run: pip install -r requirements-security.txt
+      # Accepted advisories come from .github/audit_exceptions.csv (ADR 0008). The flags are
+      # read on a line of their own: GitHub runs each step with bash -e, so an exception past
+      # its review date stops the step here instead of being ignored.
       - name: Audit the newest versions the requirements allow
-        run: pip-audit -r ${{ matrix.requirements }}
+        run: |
+          flags=$(python tools/audit_exceptions.py ${{ matrix.requirements }})
+          echo "Accepted advisories: ${flags:-none}"
+          pip-audit -r ${{ matrix.requirements }} $flags
       - name: Audit the oldest versions the requirements allow
         run: |
+          flags=$(python tools/audit_exceptions.py ${{ matrix.requirements }})
           python tools/lowest_versions.py ${{ matrix.requirements }} > lowest.txt
           cat lowest.txt
-          pip-audit -r lowest.txt --no-deps --disable-pip
+          pip-audit -r lowest.txt --no-deps --disable-pip $flags
 
   scan-coverage:
     name: every requirements file is scanned
