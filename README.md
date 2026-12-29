@@ -67,6 +67,8 @@ python -m unittest discover -s tools/tests
 
 See [ADR 0007](docs/adr/0007-security-scanning-in-ci.md).
 
+When an advisory has no fixed release and cannot be reached from our code, it can be accepted for one requirements file in `.github/audit_exceptions.csv`, with a reason and a review date after which the build fails again. See [ADR 0008](docs/adr/0008-accept-a-known-vulnerability-only-with-a-reason-and-a-review-date.md).
+
 ## Threat model
 
 [docs/security/threat_model.md](docs/security/threat_model.md) lists sixteen threats found with STRIDE, names each in OWASP Top 10 (2021) or UK GDPR terms, scores it for likelihood and impact before and after its mitigation, and screens the pilot against the ICO's DPIA criteria. Each threat points to the test or recorded request that shows its mitigation working; `app/tests/test_threats.py` holds the attacks added for it. The register is `docs/security/risk_register.csv`; after editing it, run `python tools/make_risk_matrix.py` to rebuild the tables and the risk matrix picture.
