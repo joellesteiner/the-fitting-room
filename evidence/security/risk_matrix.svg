@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1266" height="430" viewBox="0 0 1266 430" font-family="Arial, Helvetica, sans-serif">
+<rect width="1266" height="430" fill="#ffffff"/>
+<text x="118" y="28" font-size="18" font-weight="bold" fill="#1f2933">Before mitigation</text>
+<text x="110" y="335.0" font-size="12" text-anchor="end" fill="#1f2933">1 Rare</text>
+<rect x="118" y="302" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<rect x="214" y="302" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<rect x="310" y="302" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<rect x="406" y="302" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<rect x="502" y="302" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<text x="110" y="277.0" font-size="12" text-anchor="end" fill="#1f2933">2 Unlikely</text>
+<rect x="118" y="244" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<rect x="214" y="244" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<rect x="310" y="244" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<rect x="406" y="244" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<rect x="502" y="244" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<text x="110" y="219.0" font-size="12" text-anchor="end" fill="#1f2933">3 Possible</text>
+<rect x="118" y="186" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<text x="166.0" y="208" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T15</text>
+<rect x="214" y="186" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<text x="262.0" y="208" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T13</text>
+<rect x="310" y="186" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<text x="358.0" y="208" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T6 T7</text>
+<rect x="406" y="186" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<text x="454.0" y="208" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T9</text>
+<rect x="502" y="186" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<text x="110" y="161.0" font-size="12" text-anchor="end" fill="#1f2933">4 Likely</text>
+<rect x="118" y="128" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<rect x="214" y="128" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<text x="262.0" y="150" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T8</text>
+<rect x="310" y="128" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<rect x="406" y="128" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<text x="454.0" y="150" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T12 T14</text>
+<rect x="502" y="128" width="96" height="58" fill="#ef9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="550.0" y="150" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T1</text>
+<text x="110" y="103.0" font-size="12" text-anchor="end" fill="#1f2933">5 Almost certain</text>
+<rect x="118" y="70" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<rect x="214" y="70" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<text x="262.0" y="92" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T16</text>
+<rect x="310" y="70" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<text x="358.0" y="92" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T2 T3 T4</text>
+<rect x="406" y="70" width="96" height="58" fill="#ef9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="454.0" y="92" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T10 T11</text>
+<rect x="502" y="70" width="96" height="58" fill="#ef9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="550.0" y="92" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T5</text>
+<text x="166.0" y="378" font-size="12" text-anchor="middle" fill="#1f2933">1 Negligible</text>
+<text x="262.0" y="378" font-size="12" text-anchor="middle" fill="#1f2933">2 Minor</text>
+<text x="358.0" y="378" font-size="12" text-anchor="middle" fill="#1f2933">3 Moderate</text>
+<text x="454.0" y="378" font-size="12" text-anchor="middle" fill="#1f2933">4 Major</text>
+<text x="550.0" y="378" font-size="12" text-anchor="middle" fill="#1f2933">5 Severe</text>
+<text x="358.0" y="400" font-size="13" text-anchor="middle" fill="#1f2933">Impact</text>
+<text x="14" y="54" font-size="13" fill="#1f2933">Likelihood</text>
+<text x="786" y="28" font-size="18" font-weight="bold" fill="#1f2933">Now, with mitigations</text>
+<text x="778" y="335.0" font-size="12" text-anchor="end" fill="#1f2933">1 Rare</text>
+<rect x="786" y="302" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<rect x="882" y="302" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<text x="930.0" y="324" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T8 T16</text>
+<rect x="978" y="302" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<text x="1026.0" y="324" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T2 T7</text>
+<rect x="1074" y="302" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<text x="1122.0" y="324" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T10 T12</text>
+<rect x="1170" y="302" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<text x="1218.0" y="324" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T1 T5</text>
+<text x="778" y="277.0" font-size="12" text-anchor="end" fill="#1f2933">2 Unlikely</text>
+<rect x="786" y="244" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<text x="834.0" y="266" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T15</text>
+<rect x="882" y="244" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<text x="930.0" y="266" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T3</text>
+<rect x="978" y="244" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<text x="1026.0" y="266" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T6</text>
+<rect x="1074" y="244" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<text x="1122.0" y="266" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T9 T14</text>
+<rect x="1170" y="244" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<text x="778" y="219.0" font-size="12" text-anchor="end" fill="#1f2933">3 Possible</text>
+<rect x="786" y="186" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<rect x="882" y="186" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<text x="930.0" y="208" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T13</text>
+<rect x="978" y="186" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<text x="1026.0" y="208" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T11</text>
+<rect x="1074" y="186" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<rect x="1170" y="186" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<text x="778" y="161.0" font-size="12" text-anchor="end" fill="#1f2933">4 Likely</text>
+<rect x="786" y="128" width="96" height="58" fill="#cfe8d5" stroke="#ffffff" stroke-width="2"/>
+<rect x="882" y="128" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<text x="930.0" y="150" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">T4</text>
+<rect x="978" y="128" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<rect x="1074" y="128" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<rect x="1170" y="128" width="96" height="58" fill="#ef9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="778" y="103.0" font-size="12" text-anchor="end" fill="#1f2933">5 Almost certain</text>
+<rect x="786" y="70" width="96" height="58" fill="#fbe7b0" stroke="#ffffff" stroke-width="2"/>
+<rect x="882" y="70" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<rect x="978" y="70" width="96" height="58" fill="#f6c39a" stroke="#ffffff" stroke-width="2"/>
+<rect x="1074" y="70" width="96" height="58" fill="#ef9a9a" stroke="#ffffff" stroke-width="2"/>
+<rect x="1170" y="70" width="96" height="58" fill="#ef9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="834.0" y="378" font-size="12" text-anchor="middle" fill="#1f2933">1 Negligible</text>
+<text x="930.0" y="378" font-size="12" text-anchor="middle" fill="#1f2933">2 Minor</text>
+<text x="1026.0" y="378" font-size="12" text-anchor="middle" fill="#1f2933">3 Moderate</text>
+<text x="1122.0" y="378" font-size="12" text-anchor="middle" fill="#1f2933">4 Major</text>
+<text x="1218.0" y="378" font-size="12" text-anchor="middle" fill="#1f2933">5 Severe</text>
+<text x="1026.0" y="400" font-size="13" text-anchor="middle" fill="#1f2933">Impact</text>
+<text x="682" y="54" font-size="13" fill="#1f2933">Likelihood</text>
+<rect x="118" y="408" width="14" height="14" fill="#cfe8d5"/>
+<text x="138" y="420" font-size="12" fill="#1f2933">Low</text>
+<rect x="218" y="408" width="14" height="14" fill="#fbe7b0"/>
+<text x="238" y="420" font-size="12" fill="#1f2933">Medium</text>
+<rect x="318" y="408" width="14" height="14" fill="#f6c39a"/>
+<text x="338" y="420" font-size="12" fill="#1f2933">High</text>
+<rect x="418" y="408" width="14" height="14" fill="#ef9a9a"/>
+<text x="438" y="420" font-size="12" fill="#1f2933">Critical</text>
+<text x="538" y="420" font-size="12" fill="#1f2933">Score = likelihood x impact. IDs match docs/security/risk_register.csv</text>
+</svg>

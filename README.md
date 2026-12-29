@@ -67,6 +67,10 @@ python -m unittest discover -s tools/tests
 
 See [ADR 0007](docs/adr/0007-security-scanning-in-ci.md).
 
+## Threat model
+
+[docs/security/threat_model.md](docs/security/threat_model.md) lists sixteen threats found with STRIDE, names each in OWASP Top 10 (2021) or UK GDPR terms, scores it for likelihood and impact before and after its mitigation, and screens the pilot against the ICO's DPIA criteria. Each threat points to the test or recorded request that shows its mitigation working; `app/tests/test_threats.py` holds the attacks added for it. The register is `docs/security/risk_register.csv`; after editing it, run `python tools/make_risk_matrix.py` to rebuild the tables and the risk matrix picture.
+
 ## Repository layout
 
 | Path | Contents |
@@ -78,7 +82,8 @@ See [ADR 0007](docs/adr/0007-security-scanning-in-ci.md).
 | `research/modcloth/` | 001 fit classifier experiment on the ModCloth dataset |
 | `docs/adr/` | Architecture decision records |
 | `docs/design/` | Requirements, user stories, architecture and data flow diagrams for version 1 (001) and version 2, and the design change log |
-| `tools/` | Helper for the dependency audit, with tests for the security scanning setup and for the design documents |
+| `docs/security/` | Threat model, risk register and DPIA screening |
+| `tools/` | Helper for the dependency audit and the risk matrix builder, with tests for the security scanning setup, the design documents and the threat register |
 | `evidence/` | Screenshots and records supporting the report |
 
 ## Running the prototype

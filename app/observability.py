@@ -54,6 +54,19 @@ def log_line(method, path, status, duration_ms, outcome=None):
     return json.dumps(record)
 
 
+def error_line(error):
+    """Build the log record for a connection that failed outside a normal reply.
+
+    Only the type of error is kept (for example ConnectionResetError). Its message and the traceback
+    can hold the client address and file paths, so neither is written.
+    """
+    return json.dumps({
+        'time': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'event': 'connection_error',
+        'error': type(error).__name__,
+    })
+
+
 class Metrics:
     """Counters shared by every request thread. The lock stops two threads losing an update."""
 
