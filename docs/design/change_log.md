@@ -24,5 +24,5 @@ Received 15 December 2026.
 
 | Feedback | Change | Where |
 | --- | --- | --- |
-| Part of the value is only realised if bracketing shoppers change their behaviour | The assumption is named in the report, and the bracketing rate (orders with two or more sizes of one style) becomes the first pilot measure | Report sections 4 and 8.3 |
+| Part of the value is only realised if bracketing shoppers change their behaviour | The assumption is named in the report, and the bracketing rate (orders with two or more sizes of one style) becomes the first pilot measure | Report sections 4 and 8.3; [pilot plan](../pilot/pilot_plan.md); `tools/pilot_metrics.py` |
 | Include full technical detail and evidence of the implementation, for example code | Code and live output in the report body; decisions, tests and evidence in the appendices and this repository | Report sections 6 and 7; `docs/adr`, `evidence` |
