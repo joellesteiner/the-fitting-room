@@ -1,0 +1,17 @@
+item,kind,days,pounds,why
+HTTPS and a reverse proxy with connection limits,one off,2,0,Threat model T11 and transport security
+Link the shopper ID to the retailer's login,one off,5,0,Threat model T6; ADR 0002 and 0003 name the bearer ID as a pilot blocker
+Join recommendations and fit reports to order lines with proof of purchase,one off,5,0,Threat model T12; requirement FR12; needed to measure both primary measures
+Rate limits on fit reports,one off,1,0,Threat model T12 (model poisoning)
+Move script and styles into files and add a strict Content Security Policy,one off,1,0,Threat model T9
+Move from SQLite to a managed database with backups,one off,3,0,ADR 0002 (one writer at a time)
+Expire inactive shoppers and set backup and log retention,one off,1,0,Threat model T4; ADR 0004 and 0005
+Random assignment and the same entry point in both arms,one off,3,0,Pilot design: triggered comparison
+Enter and check the partner's own size charts,one off,2,0,ADR 0006: only charts read from the brand's own pages
+Export metrics to the partner's monitoring,one off,2,0,ADR 0005: counters reset on restart and are not shared
+DPIA with the partner's data protection officer,one off,3,0,Threat model section 5: a pilot needs a DPIA
+Usability and accessibility test with five shoppers,one off,3,200,Five participants at 40 GBP each (assumption)
+External penetration test before launch,one off,0,4000,Assumption; get a quote. Threat model scope excludes hosting
+Monitoring and support while the pilot runs,monthly,4,0,One day a week
+Hosting for the app and database,monthly,0,100,Assumption; check the chosen provider's price page
+Analysis and relearning the sensor on pilot fit reports,one off,5,0,ADR 0001: relearn on same brand garment linked reports
