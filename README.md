@@ -73,6 +73,10 @@ When an advisory has no fixed release and cannot be reached from our code, it ca
 
 [docs/security/threat_model.md](docs/security/threat_model.md) lists sixteen threats found with STRIDE, names each in OWASP Top 10 (2021) or UK GDPR terms, scores it for likelihood and impact before and after its mitigation, and screens the pilot against the ICO's DPIA criteria. Each threat points to the test or recorded request that shows its mitigation working; `app/tests/test_threats.py` holds the attacks added for it. The register is `docs/security/risk_register.csv`; after editing it, run `python tools/make_risk_matrix.py` to rebuild the tables and the risk matrix picture.
 
+## Pilot plan
+
+[docs/pilot/pilot_plan.md](docs/pilot/pilot_plan.md) sets out how a retailer pilot would test whether the tool cuts size related returns and bracketing (orders with two or more sizes of one style): a randomised comparison of shoppers who open the same size link, the measures, the decision and stop rules, what must be fixed before real shoppers use it, and its cost and payback. Its numbers come from `docs/pilot/assumptions.csv` and `docs/pilot/costs.csv`, each assumption with its source or reason; after editing them, run `python tools/pilot_estimate.py`. The two primary measures are defined in `tools/pilot_metrics.py`.
+
 ## Repository layout
 
 | Path | Contents |
@@ -85,7 +89,8 @@ When an advisory has no fixed release and cannot be reached from our code, it ca
 | `docs/adr/` | Architecture decision records |
 | `docs/design/` | Requirements, user stories, architecture and data flow diagrams for version 1 (001) and version 2, and the design change log |
 | `docs/security/` | Threat model, risk register and DPIA screening |
-| `tools/` | Helper for the dependency audit and the risk matrix builder, with tests for the security scanning setup, the design documents and the threat register |
+| `docs/pilot/` | Pilot plan and cost estimate, with the assumptions and costs they are built from |
+| `tools/` | Helper for the dependency audit, the risk matrix builder, the pilot estimate and the pilot measures, with tests for the security scanning setup, the design documents, the threat register and the pilot plan |
 | `evidence/` | Screenshots and records supporting the report |
 
 ## Running the prototype
